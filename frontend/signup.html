@@ -4,14 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up - FindMyTribe</title>
-    <link rel="stylesheet" href="styles.css?v=5">
+    <link rel="stylesheet" href="styles.css?v=25">
 </head>
 <body>
+    <!-- Ambient Floating Glow Background Elements -->
+    <div class="auth-glow-orb auth-glow-orb-1"></div>
+    <div class="auth-glow-orb auth-glow-orb-2"></div>
+
     <div class="auth-split-container">
-        <!-- Left Hero Panel -->
+        <!-- Left Showcase / Hero Panel -->
         <div class="auth-hero-panel">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-                <a href="index.html" class="brand-logo" style="padding:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+                <a href="index.html" class="brand-logo" style="padding:0; text-decoration:none;">
                     <div class="brand-logo-icon">T</div>
                     <span class="brand-logo-text" data-i18n="app.name">FindMyTribe</span>
                 </a>
@@ -27,43 +31,67 @@
                 </div>
             </div>
 
-            <div style="margin: 40px 0;">
-                <h1 style="font-size: 2.5rem; font-weight: 800; line-height: 1.2; margin-bottom: 20px;" data-i18n="auth.signup_title">
+            <!-- Central Hero Section -->
+            <div style="margin: 36px 0;">
+                <div style="display:inline-flex; align-items:center; gap:8px; padding: 6px 14px; border-radius: 30px; background: rgba(14, 165, 233, 0.15); border: 1px solid rgba(14, 165, 233, 0.3); font-size: 0.82rem; font-weight: 700; color: #0284c7; margin-bottom: 18px;">
+                    <span>🚀</span> <span>Join 15,000+ Students & Professionals</span>
+                </div>
+                
+                <h1 style="font-size: 2.5rem; font-weight: 800; line-height: 1.22; margin-bottom: 16px; letter-spacing: -0.5px;" data-i18n="auth.signup_title">
                     Join FindMyTribe 🚀
                 </h1>
-                <p style="font-size: 1.1rem; opacity: 0.9; margin-bottom: 30px; line-height: 1.6;" data-i18n="auth.signup_sub">
-                    Connect with 15,000+ students and professionals across India.
+                
+                <p style="font-size: 1.05rem; opacity: 0.88; margin-bottom: 28px; line-height: 1.6; max-width: 520px;" data-i18n="auth.signup_sub">
+                    Connect with specialized academic communities across India. Access 24/7 AI tutoring, curated study guides, and peer discussion rooms.
                 </p>
 
-                <div style="display:flex; flex-direction:column; gap: 16px;">
-                    <div style="display:flex; align-items:center; gap: 12px;">
-                        <span style="width:28px; height:28px; border-radius:50%; background:rgba(79,70,229,0.2); display:flex; align-items:center; justify-content:center; color:var(--primary); font-weight:700;">✓</span>
-                        <span style="font-weight:600;" data-i18n="auth.hero_feat1">Connect with top peers in BTech, MBBS, CA, Law & Design</span>
+                <!-- Value Proposition Feature Cards -->
+                <div style="display:flex; flex-direction:column; gap: 14px; max-width: 520px;">
+                    <div class="auth-hero-feat-card">
+                        <div class="auth-feat-icon-badge" style="background: rgba(79,70,229,0.15); color: #4f46e5;">
+                            🌐
+                        </div>
+                        <div>
+                            <h4 style="font-weight: 700; font-size: 0.95rem; margin-bottom: 2px;" data-i18n="auth.hero_feat1">50+ Academic & Career Tribes</h4>
+                            <p style="font-size: 0.82rem; opacity: 0.78; margin: 0;">Specialized study groups in BTech, MBBS, CA, Law, MBA & Design.</p>
+                        </div>
                     </div>
-                    <div style="display:flex; align-items:center; gap: 12px;">
-                        <span style="width:28px; height:28px; border-radius:50%; background:rgba(79,70,229,0.2); display:flex; align-items:center; justify-content:center; color:var(--primary); font-weight:700;">✓</span>
-                        <span style="font-weight:600;" data-i18n="auth.hero_feat2">Instant 24/7 AI Tutor powered by Google Gemini</span>
+
+                    <div class="auth-hero-feat-card">
+                        <div class="auth-feat-icon-badge" style="background: rgba(14,165,233,0.15); color: #0284c7;">
+                            🤖
+                        </div>
+                        <div>
+                            <h4 style="font-weight: 700; font-size: 0.95rem; margin-bottom: 2px;" data-i18n="auth.hero_feat2">24/7 AI Tutor Powered by Gemini</h4>
+                            <p style="font-size: 0.82rem; opacity: 0.78; margin: 0;">Ask tough academic questions and get instant, step-by-step answers.</p>
+                        </div>
                     </div>
-                    <div style="display:flex; align-items:center; gap: 12px;">
-                        <span style="width:28px; height:28px; border-radius:50%; background:rgba(79,70,229,0.2); display:flex; align-items:center; justify-content:center; color:var(--primary); font-weight:700;">✓</span>
-                        <span style="font-weight:600;" data-i18n="auth.hero_feat3">Free revision notes, video lectures, and practice quizzes</span>
+
+                    <div class="auth-hero-feat-card">
+                        <div class="auth-feat-icon-badge" style="background: rgba(16,185,129,0.15); color: #059669;">
+                            💬
+                        </div>
+                        <div>
+                            <h4 style="font-weight: 700; font-size: 0.95rem; margin-bottom: 2px;" data-i18n="auth.hero_feat3">Interactive Sub-Part Channels</h4>
+                            <p style="font-size: 0.82rem; opacity: 0.78; margin: 0;">Chat in specialized topic channels, share images, videos & notes.</p>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <!-- Stats Highlight Badge -->
-            <div class="glass-card" style="padding: 20px; display:flex; justify-content:space-between; align-items:center;">
+            <div class="glass-card" style="padding: 18px 24px; display:flex; justify-content:space-between; align-items:center; background: rgba(255, 255, 255, 0.7); backdrop-filter:blur(16px); border-radius: 20px;">
                 <div>
-                    <h3 style="font-size:1.5rem; font-weight:800; color:var(--primary);">50+</h3>
-                    <p style="font-size:0.8rem; opacity:0.8;">Active Tribes</p>
+                    <h3 style="font-size:1.6rem; font-weight:800; color:var(--primary); margin:0;">50+</h3>
+                    <p style="font-size:0.8rem; opacity:0.8; margin:0;">Active Tribes</p>
                 </div>
-                <div>
-                    <h3 style="font-size:1.5rem; font-weight:800; color:var(--secondary);">15k+</h3>
-                    <p style="font-size:0.8rem; opacity:0.8;">Students</p>
+                <div style="border-left: 1px solid var(--border-light); padding-left: 20px;">
+                    <h3 style="font-size:1.6rem; font-weight:800; color:var(--secondary); margin:0;">15k+</h3>
+                    <p style="font-size:0.8rem; opacity:0.8; margin:0;">Learners</p>
                 </div>
-                <div>
-                    <h3 style="font-size:1.5rem; font-weight:800; color:var(--primary);">1,200+</h3>
-                    <p style="font-size:0.8rem; opacity:0.8;">PDF Guides</p>
+                <div style="border-left: 1px solid var(--border-light); padding-left: 20px;">
+                    <h3 style="font-size:1.6rem; font-weight:800; color:#10b981; margin:0;">100%</h3>
+                    <p style="font-size:0.8rem; opacity:0.8; margin:0;">Free Access</p>
                 </div>
             </div>
         </div>
@@ -71,38 +99,236 @@
         <!-- Right Form Panel -->
         <div class="auth-form-panel">
             <div class="glass-card auth-card">
-                <h2 class="text-center mb-2" style="font-weight: 800;" data-i18n="auth.signup_title">Create Account 🚀</h2>
-                <p class="text-center mb-4" style="opacity: 0.8; font-size: 0.92rem;" data-i18n="auth.signup_sub">Join thousands of learners finding their people</p>
+                <!-- Nav Switcher Tabs (Login vs Sign Up) -->
+                <div class="auth-tab-switcher">
+                    <a href="login.html" class="auth-tab-btn">
+                        <span>🔑</span> <span data-i18n="nav.login">Login</span>
+                    </a>
+                    <a href="signup.html" class="auth-tab-btn active">
+                        <span>🚀</span> <span data-i18n="nav.signup">Sign Up</span>
+                    </a>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <h2 style="font-weight: 800; font-size: 1.65rem; margin-bottom: 6px; letter-spacing: -0.3px;" data-i18n="auth.signup_title">
+                        Create Account 🚀
+                    </h2>
+                    <p style="opacity: 0.8; font-size: 0.92rem; margin: 0;" data-i18n="auth.signup_sub">
+                        Join thousands of learners finding their people.
+                    </p>
+                </div>
                 
+                <!-- Dynamic Alert Banner for Status & Redirection -->
+                <div id="signupAlertBox" style="display:none; padding:12px 16px; border-radius:14px; margin-bottom:18px; font-size:0.88rem; font-weight:600; line-height:1.5;"></div>
+
                 <form onsubmit="signup(event)">
-                    <div class="form-group">
-                        <label data-i18n="auth.username">Username</label>
-                        <input type="text" id="username" class="form-control" placeholder="Choose username" required>
+                    <!-- Username Input with Icon -->
+                    <div class="form-group" style="margin-bottom: 14px;">
+                        <label for="username" data-i18n="auth.username">Username</label>
+                        <div class="input-icon-group">
+                            <span class="input-icon-left">👤</span>
+                            <input 
+                                type="text" 
+                                id="username" 
+                                class="form-control input-with-icon" 
+                                placeholder="Choose a unique username" 
+                                required 
+                                autocomplete="username"
+                            >
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label data-i18n="auth.email">Email Address</label>
-                        <input type="email" id="email" class="form-control" placeholder="student@domain.edu" required>
+
+                    <!-- Email Input with Icon -->
+                    <div class="form-group" style="margin-bottom: 14px;">
+                        <label for="email" data-i18n="auth.email">Email Address</label>
+                        <div class="input-icon-group">
+                            <span class="input-icon-left">✉️</span>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                class="form-control input-with-icon" 
+                                placeholder="student@university.edu" 
+                                required 
+                                autocomplete="email"
+                            >
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label data-i18n="auth.password">Password</label>
-                        <input type="password" id="password" class="form-control" placeholder="••••••••" onkeyup="checkPasswordStrength(this.value)" required>
-                        <div id="passwordStrength" class="password-strength"></div>
+
+                    <!-- Domain of Study Select with Icon -->
+                    <div class="form-group" style="margin-bottom: 14px;">
+                        <label for="domainOfStudy" data-i18n="auth.domain">Domain of Study</label>
+                        <div class="input-icon-group">
+                            <span class="input-icon-left">🎓</span>
+                            <select id="domainOfStudy" class="form-control input-with-icon" required style="font-weight: 600; cursor:pointer;">
+                                <option value="IT & Software">💻 IT & Software (BTech CSE, Web Dev, Java, AI)</option>
+                                <option value="Medical & MBBS">🩺 Medical & MBBS (Doctors, BDS, Nursing, Pharmacy)</option>
+                                <option value="Engineering">⚙️ Engineering (Mechanical, Civil, Electrical, Robotics)</option>
+                                <option value="Business & MBA">💼 Business & MBA (Management, Marketing, Growth)</option>
+                                <option value="Finance & CA">📊 Finance & CA (Chartered Accountancy, Taxation, Banking)</option>
+                                <option value="Law & Legal">⚖️ Law & Legal (LLB, LLM, Corporate & Constitutional Law)</option>
+                                <option value="Design & UI/UX">🎨 Design & UI/UX (Product Design, Graphics, 3D Art)</option>
+                            </select>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label data-i18n="auth.confirm_password">Confirm Password</label>
-                        <input type="password" id="confirmPassword" class="form-control" placeholder="••••••••" required>
+
+                    <!-- Password Input with Icon & Toggle -->
+                    <div class="form-group" style="margin-bottom: 14px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <label for="password" data-i18n="auth.password">Password</label>
+                            <span id="pwStrengthLabel" style="font-size:0.75rem; font-weight:700;"></span>
+                        </div>
+                        <div class="input-icon-group">
+                            <span class="input-icon-left">🔒</span>
+                            <input 
+                                type="password" 
+                                id="password" 
+                                class="form-control input-with-icon" 
+                                placeholder="At least 6 characters" 
+                                onkeyup="checkPasswordStrength(this.value)" 
+                                required 
+                                autocomplete="new-password"
+                            >
+                            <button 
+                                type="button" 
+                                class="password-toggle-btn" 
+                                onclick="togglePasswordVisibility('password', this)" 
+                                title="Show / Hide Password"
+                            >
+                                👁️
+                            </button>
+                        </div>
+                        <!-- Live Password Strength Meter Bar -->
+                        <div class="pw-strength-meter">
+                            <div id="passwordStrength" class="pw-strength-fill"></div>
+                        </div>
                     </div>
-                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px;" data-i18n="nav.signup">Create Account</button>
+
+                    <!-- Confirm Password Input with Icon & Toggle -->
+                    <div class="form-group" style="margin-bottom: 18px;">
+                        <label for="confirmPassword" data-i18n="auth.confirm_password">Confirm Password</label>
+                        <div class="input-icon-group">
+                            <span class="input-icon-left">🔒</span>
+                            <input 
+                                type="password" 
+                                id="confirmPassword" 
+                                class="form-control input-with-icon" 
+                                placeholder="Re-enter your password" 
+                                required 
+                                autocomplete="new-password"
+                            >
+                            <button 
+                                type="button" 
+                                class="password-toggle-btn" 
+                                onclick="togglePasswordVisibility('confirmPassword', this)" 
+                                title="Show / Hide Password"
+                            >
+                                👁️
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Gradient Submit Button -->
+                    <button type="submit" class="auth-submit-btn" data-i18n="nav.signup">
+                        <span>Create Account in MongoDB</span>
+                        <span style="font-size: 1.2rem;">→</span>
+                    </button>
                 </form>
 
-                <p class="text-center mt-4" style="font-size: 0.9em;">
+                <p class="text-center mt-4" style="font-size: 0.92rem; margin-top: 20px; margin-bottom: 8px;">
                     <span data-i18n="auth.has_account">Already have an account?</span> 
-                    <a href="login.html" style="color: var(--primary); font-weight:700;" data-i18n="nav.login">Login</a>
+                    <a href="login.html" style="color: var(--primary); font-weight:700; text-decoration:none; margin-left: 4px;" data-i18n="nav.login">Login</a>
                 </p>
+
+                <div style="text-align: center; margin-top: 14px; border-top: 1px solid var(--border-light); padding-top: 14px;">
+                    <a href="home.html" style="font-size: 0.82rem; opacity: 0.7; text-decoration:none; color: var(--text-light);" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'">
+                        ← Return to Main Dashboard
+                    </a>
+                </div>
             </div>
         </div>
     </div>
-    <script src="i18n.js?v=5"></script>
-    <script src="app.js?v=5"></script>
+
+    <script src="i18n.js?v=25"></script>
+    <script src="app.js?v=25"></script>
+    <script>
+        function togglePasswordVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.textContent = '🙈';
+                btn.title = 'Hide Password';
+            } else {
+                input.type = 'password';
+                btn.textContent = '👁️';
+                btn.title = 'Show Password';
+            }
+        }
+
+        function checkPasswordStrength(val) {
+            const meter = document.getElementById('passwordStrength');
+            const label = document.getElementById('pwStrengthLabel');
+            if (!meter) return;
+
+            let score = 0;
+            if (val.length >= 6) score++;
+            if (val.length >= 8) score++;
+            if (/[A-Z]/.test(val)) score++;
+            if (/[0-9]/.test(val)) score++;
+            if (/[^A-Za-z0-9]/.test(val)) score++;
+
+            let width = '0%';
+            let color = '#ef4444';
+            let text = '';
+
+            if (val.length === 0) {
+                width = '0%';
+                text = '';
+            } else if (val.length < 6) {
+                width = '25%';
+                color = '#ef4444';
+                text = 'Too short';
+            } else if (score <= 2) {
+                width = '45%';
+                color = '#ef4444';
+                text = 'Weak';
+            } else if (score <= 4) {
+                width = '75%';
+                color = '#f59e0b';
+                text = 'Good';
+            } else {
+                width = '100%';
+                color = '#10b981';
+                text = 'Strong 🔒';
+            }
+
+            meter.style.width = width;
+            meter.style.backgroundColor = color;
+            if (label) {
+                label.textContent = text;
+                label.style.color = color;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const alertBox = document.getElementById('signupAlertBox');
+            const usernameInput = document.getElementById('username');
+            const reason = urlParams.get('reason');
+            const userParam = urlParams.get('username');
+
+            if (userParam && usernameInput) {
+                usernameInput.value = userParam;
+            }
+
+            if (reason === 'not_found' && alertBox) {
+                alertBox.style.display = 'block';
+                alertBox.style.background = 'rgba(245, 158, 11, 0.15)';
+                alertBox.style.color = '#f59e0b';
+                alertBox.style.border = '1px solid rgba(245, 158, 11, 0.4)';
+                alertBox.innerHTML = `⚠️ <strong>Account not found in MongoDB!</strong> No user exists with ID <em>${escapeHtml(userParam || 'provided')}</em>.<br>Please create your account below to get started!`;
+            }
+        });
+    </script>
 </body>
 </html>

@@ -31,22 +31,29 @@ public class AuthController {
         if (user.getUsername() == null || user.getUsername().trim().isEmpty() ||
             user.getEmail() == null || user.getEmail().trim().isEmpty() ||
             user.getPassword() == null || user.getPassword().trim().isEmpty()) {
-            return ResponseEntity.badRequest().body("All fields (username, email, password) are required");
+            return ResponseEntity.badRequest().body(Map.of("error", "All fields (username, email, password) are required"));
         }
 
         String cleanUsername = user.getUsername().trim();
         String cleanEmail = user.getEmail().trim();
 
         if (userRepository.existsByUsernameIgnoreCase(cleanUsername)) {
-            return ResponseEntity.badRequest().body("Username is already taken");
+            return ResponseEntity.badRequest().body(Map.of("error", "Username is already taken"));
         }
         if (userRepository.existsByEmailIgnoreCase(cleanEmail)) {
-            return ResponseEntity.badRequest().body("Email is already registered");
+            return ResponseEntity.badRequest().body(Map.of("error", "Email is already registered"));
         }
 
         user.setUsername(cleanUsername);
         user.setEmail(cleanEmail);
         user.setPassword(passwordEncoder.encode(user.getPassword()));
+        
+        if (user.getDomainOfStudy() == null || user.getDomainOfStudy().trim().isEmpty()) {
+            user.setDomainOfStudy("IT & Software");
+        } else {
+            user.setDomainOfStudy(user.getDomainOfStudy().trim());
+        }
+
         User savedUser = userRepository.save(user);
 
         Map<String, Object> resp = new HashMap<>();
@@ -61,7 +68,7 @@ public class AuthController {
         String password = credentials.get("password");
 
         if (username == null || username.trim().isEmpty() || password == null || password.trim().isEmpty()) {
-            return ResponseEntity.badRequest().body("Username and password are required");
+            return ResponseEntity.badRequest().body(Map.of("error", "Username and password are required"));
         }
 
         String input = username.trim();
@@ -73,12 +80,12 @@ public class AuthController {
         }
 
         if (!optUser.isPresent()) {
-            return ResponseEntity.status(404).body("USER_NOT_FOUND: User does not exist in database. Please Sign Up first!");
+            return ResponseEntity.status(404).body(Map.of("error", "USER_NOT_FOUND: User does not exist in database. Please Sign Up first!"));
         }
 
         User user = optUser.get();
         if (!passwordEncoder.matches(password, user.getPassword())) {
-            return ResponseEntity.status(401).body("INVALID_PASSWORD: Incorrect password. Please check your credentials!");
+            return ResponseEntity.status(401).body(Map.of("error", "INVALID_PASSWORD: Incorrect password. Please check your credentials!"));
         }
 
         String token = jwtUtil.generateToken(user.getUsername());
@@ -90,7 +97,6 @@ public class AuthController {
     
     @PostMapping("/logout")
     public ResponseEntity<?> logout() {
-        return ResponseEntity.ok("Logged out successfully");
+        return ResponseEntity.ok(Map.of("message", "Logged out successfully"));
     }
 }
-

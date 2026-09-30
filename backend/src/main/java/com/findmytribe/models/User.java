@@ -15,6 +15,7 @@ public class User {
     private String username;
     private String email;
     private String password;
+    private String domainOfStudy = "IT & Software";
     private String profilePicture = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop";
     private String bio = "Passionate student, learner, and tribe community member!";
     private String language = "en";
@@ -64,6 +65,14 @@ public class User {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public String getDomainOfStudy() {
+        return domainOfStudy != null ? domainOfStudy : "IT & Software";
+    }
+
+    public void setDomainOfStudy(String domainOfStudy) {
+        this.domainOfStudy = domainOfStudy;
     }
 
     public String getProfilePicture() {

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Study Resource Hub - FindMyTribe</title>
-    <link rel="stylesheet" href="styles.css?v=7">
+    <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
     <div class="app-container">
@@ -30,7 +30,7 @@
             <div class="top-navbar">
                 <div>
                     <h2 style="font-weight: 800;" data-i18n="study.title">Academic Resource Hub 📚</h2>
-                    <p style="opacity:0.8;" data-i18n="study.subtitle">Search topics to get instant direct links for Wikipedia references, Articles, and YouTube videos.</p>
+                    <p style="opacity:0.85;" data-i18n="study.subtitle">Watch lectures, read Wikipedia summaries, and study notes in-app with no external redirects.</p>
                 </div>
                 
                 <div class="top-nav-controls">
@@ -56,18 +56,19 @@
             <div class="glass-card" style="padding: 20px; margin-bottom: 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; border-left: 5px solid #10b981;">
                 <div>
                     <h3 style="font-weight: 800; display:flex; align-items:center; gap:8px;">
-                        ⏱️ Focus Study Timer
+                        ⏱️ <span data-i18n="study.timer_title">Focus Study Timer</span>
                         <span class="category-tag" style="background:rgba(16,185,129,0.2); color:#10b981;">+25 Rep Pts / Hour</span>
                     </h3>
-                    <p style="font-size:0.88rem; opacity:0.85; margin-top:2px;">Track your study time real-time to update your profile stats & level up reputation!</p>
+                    <p style="font-size:0.88rem; opacity:0.85; margin-top:2px;" data-i18n="study.timer_desc">Track your study time real-time to update your profile stats & level up reputation!</p>
                 </div>
                 
                 <div style="display:flex; align-items:center; gap: 14px; flex-wrap:wrap;">
                     <div style="font-size: 1.8rem; font-weight:800; font-family:monospace; color:var(--primary);" id="studyTimerDisplay">00:00:00</div>
-                    <button class="btn btn-primary" id="studyTimerBtn" onclick="toggleStudySessionTimer()">▶️ Start Session</button>
-                    <button class="btn btn-outline" onclick="logManualStudyTime()">➕ Add 1 Hour Study</button>
+                    <button class="btn btn-primary" id="studyTimerBtn" onclick="toggleStudySessionTimer()" data-i18n="study.start_timer">▶️ Start Session</button>
+                    <button class="btn btn-outline" onclick="logManualStudyTime()" data-i18n="study.add_hour">➕ Add 1 Hour Study</button>
                 </div>
             </div>
+
             <!-- Category Domain Filter Pills -->
             <div class="category-pills-bar">
                 <button class="category-pill active" onclick="setStudyCategory('IT & Software')" data-i18n="study.cat_it">IT & Software</button>
@@ -79,19 +80,31 @@
                 <button class="category-pill" onclick="setStudyCategory('Design & UI/UX')" data-i18n="study.cat_des">Design & UI/UX</button>
             </div>
 
-            <!-- Resource Format Tabs (Wikipedia, Articles, YT Videos) -->
+            <!-- Resource Format Tabs (All, Video Player, Wikipedia Reader, Notes, AI Tutor) -->
             <div class="resource-tabs">
-                <div class="resource-tab active" onclick="setStudyTab('all')" data-i18n="study.tab_all">🌟 All Resources</div>
-                <div class="resource-tab" onclick="setStudyTab('wiki')" data-i18n="study.tab_wiki">🌐 Wikipedia Reference</div>
-                <div class="resource-tab" onclick="setStudyTab('articles')" data-i18n="study.tab_articles">📰 Articles & Blogs</div>
-                <div class="resource-tab" onclick="setStudyTab('yt')" data-i18n="study.tab_yt">📺 YouTube Videos</div>
+                <div class="resource-tab active" onclick="setStudyTab('all')" data-i18n="study.tab_all">🌟 All Materials</div>
+                <div class="resource-tab" onclick="setStudyTab('yt')" data-i18n="study.tab_yt">📺 Video Player & All Videos</div>
+                <div class="resource-tab" onclick="setStudyTab('wiki')" data-i18n="study.tab_wiki">🌐 Wikipedia Academic Reader</div>
+                <div class="resource-tab" onclick="setStudyTab('notes')" data-i18n="study.tab_notes">📰 Notes & Cheatsheets</div>
+                <div class="resource-tab" onclick="setStudyTab('ai')" data-i18n="study.tab_ai">🤖 AI Study Tutor</div>
             </div>
 
-            <!-- Topic Search Input -->
-            <div class="glass-card" style="padding: 20px; margin-bottom: 24px;">
-                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-                    <input type="text" id="resourceSearch" class="form-control" style="flex:1; min-width: 250px;" data-i18n-placeholder="study.placeholder" placeholder="Enter topic (e.g. Java, Data Structures, Biochemistry, Tax Law, Cybersecurity)..." onkeypress="if(event.key==='Enter') searchTopicResources()">
-                    <button class="btn btn-primary" onclick="searchTopicResources()" data-i18n="btn.search">Search Resources</button>
+            <!-- Topic Search Input & Quick Chips -->
+            <div class="glass-card" style="padding: 22px; margin-bottom: 24px;">
+                <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px;">
+                    <input type="text" id="resourceSearch" class="form-control" style="flex:1; min-width: 250px;" data-i18n-placeholder="study.placeholder" placeholder="Search topic or concept (e.g. Java, Data Structures, Anatomy, Corporate Law, UI/UX)..." onkeypress="if(event.key==='Enter') searchTopicResources()">
+                    <button class="btn btn-primary" onclick="searchTopicResources()" data-i18n="btn.search">🔍 Search Study Hub</button>
+                </div>
+                <!-- Quick Topic Suggestion Chips -->
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:0.84rem;">
+                    <span style="opacity:0.7;">💡 Popular Topics:</span>
+                    <button class="btn btn-outline" style="padding:4px 10px; font-size:0.8rem; border-radius:14px;" onclick="quickSearchTopic('Java Full Course')">☕ Java</button>
+                    <button class="btn btn-outline" style="padding:4px 10px; font-size:0.8rem; border-radius:14px;" onclick="quickSearchTopic('Data Structures & Algorithms')">📊 DSA</button>
+                    <button class="btn btn-outline" style="padding:4px 10px; font-size:0.8rem; border-radius:14px;" onclick="quickSearchTopic('Python Programming')">🐍 Python</button>
+                    <button class="btn btn-outline" style="padding:4px 10px; font-size:0.8rem; border-radius:14px;" onclick="quickSearchTopic('Human Anatomy')">🩺 Anatomy</button>
+                    <button class="btn btn-outline" style="padding:4px 10px; font-size:0.8rem; border-radius:14px;" onclick="quickSearchTopic('Financial Accounting')">💼 Accounting</button>
+                    <button class="btn btn-outline" style="padding:4px 10px; font-size:0.8rem; border-radius:14px;" onclick="quickSearchTopic('Constitutional Law')">⚖️ Law</button>
+                    <button class="btn btn-outline" style="padding:4px 10px; font-size:0.8rem; border-radius:14px;" onclick="quickSearchTopic('UI/UX Design')">🎨 UI/UX</button>
                 </div>
             </div>
 
@@ -101,7 +114,7 @@
             </div>
         </div>
     </div>
-    <script src="i18n.js?v=7"></script>
-    <script src="app.js?v=7"></script>
+    <script src="i18n.js?v=11"></script>
+    <script src="app.js?v=11"></script>
 </body>
 </html>

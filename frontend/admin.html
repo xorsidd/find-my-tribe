@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - FindMyTribe</title>
-    <link rel="stylesheet" href="styles.css?v=5">
+    <title>Admin Control Console - FindMyTribe</title>
+    <link rel="stylesheet" href="styles.css?v=25">
     <style>
         .admin-stat-card {
             padding: 24px;
@@ -14,14 +14,15 @@
             gap: 20px;
         }
         .admin-stat-icon {
-            width: 50px;
-            height: 50px;
-            border-radius: 12px;
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
             background: rgba(79, 70, 229, 0.15);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
+            font-size: 1.6rem;
+            flex-shrink: 0;
         }
         .user-table {
             width: 100%;
@@ -36,6 +37,7 @@
         .user-table th {
             background: rgba(79, 70, 229, 0.08);
             font-weight: 700;
+            font-size: 0.88rem;
         }
         .role-badge {
             padding: 4px 10px;
@@ -53,158 +55,461 @@
             color: #0ea5e9;
             border: 1px solid rgba(14, 165, 233, 0.4);
         }
+        .admin-section-view {
+            display: none;
+        }
+        .admin-section-view.active {
+            display: block;
+        }
+        .admin-badge-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
     </style>
 </head>
-<body>
+<body class="dark-mode">
     <div class="app-container">
-        <!-- Sidebar Navigation -->
-        <div class="sidebar">
-            <a href="home.html" class="brand-logo">
-                <div class="brand-logo-icon">T</div>
-                <span class="brand-logo-text">FindMyTribe</span>
+        <!-- Dedicated Admin Sidebar Navigation (No student links) -->
+        <div class="sidebar" style="background: rgba(15, 23, 42, 0.95); border-right: 1px solid rgba(99, 102, 241, 0.2);">
+            <!-- Admin Brand Logo -->
+            <div class="brand-logo" style="cursor:default; margin-bottom: 24px; text-decoration:none;">
+                <div class="brand-logo-icon" style="background: linear-gradient(135deg, #4f46e5, #0ea5e9);">🛡️</div>
+                <div>
+                    <span class="brand-logo-text" style="font-size: 1.12rem; font-weight:800; letter-spacing:-0.3px;">Admin Console</span>
+                    <p style="font-size:0.7rem; opacity:0.65; margin:0; letter-spacing:0.5px;">FINDMYTRIBE SYSTEM</p>
+                </div>
+            </div>
+
+            <!-- Admin Exclusive Navigation Items -->
+            <a href="#" id="navAdminUsers" class="nav-item admin-nav-item active" onclick="switchAdminSection('adminUserSection', this)">
+                👥 <span>User Management</span>
             </a>
-            <a href="home.html" class="nav-item">🏠 <span>Dashboard</span></a>
-            <a href="mytribes.html" class="nav-item">👥 <span>My Tribes</span></a>
-            <a href="discover.html" class="nav-item">🔍 <span>Discover</span></a>
-            <a href="study.html" class="nav-item">📚 <span>Study Hub</span></a>
-            <a href="profile.html" class="nav-item">👤 <span>Profile</span></a>
-            <a href="admin.html" class="nav-item active" style="color: #818cf8;">🛠️ <span>Admin Panel</span></a>
-            <a href="settings.html" class="nav-item">⚙️ <span>Settings</span></a>
+            
+            <a href="#" id="navAdminTribes" class="nav-item admin-nav-item" onclick="switchAdminSection('adminTribesSection', this)">
+                🏛️ <span>Tribes & Communities</span>
+            </a>
+
+            <a href="#" id="navAdminSettings" class="nav-item admin-nav-item" onclick="switchAdminSection('adminSettingsSection', this)">
+                ⚙️ <span>Admin Settings</span>
+            </a>
+
             <div style="flex: 1;"></div>
-            <a href="#" onclick="logout()" class="nav-item" style="color: #ef4444;">🚪 <span>Logout</span></a>
+
+            <!-- View Public Site in new tab -->
+            <a href="home.html" target="_blank" class="nav-item" style="font-size: 0.85rem; opacity: 0.75; color: #94a3b8; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 14px;">
+                🌐 <span>View Student App ↗</span>
+            </a>
+
+            <!-- Dedicated Admin Logout -->
+            <a href="#" onclick="adminLogout()" class="nav-item" style="color: #ef4444; font-weight: 700;">
+                🚪 <span>Admin Logout</span>
+            </a>
         </div>
 
-        <!-- Main Admin Content -->
+        <!-- Main Content Area -->
         <div class="main-content">
+            <!-- Top Admin Navbar -->
             <div class="top-navbar">
                 <div>
-                    <h2 style="font-weight: 800; display:flex; align-items:center; gap: 10px;">
-                        🛠️ Admin Control Dashboard
-                        <span class="category-tag" style="background: rgba(16,185,129,0.2); color:#10b981;">LIVE BACKEND</span>
+                    <h2 style="font-weight: 800; display:flex; align-items:center; gap: 12px; margin:0;">
+                        <span>🛡️ Administrator Workspace</span>
+                        <span class="admin-badge-indicator" style="background: rgba(16,185,129,0.2); color:#10b981; border: 1px solid rgba(16,185,129,0.4);">
+                            🟢 MONGO LIVE DB
+                        </span>
                     </h2>
-                    <p style="opacity: 0.8; font-size: 0.9rem;">Control system stats, MongoDB databases, users, and community feed policies.</p>
+                    <p style="opacity: 0.8; font-size: 0.88rem; margin: 4px 0 0 0;" id="adminHeaderSubtitle">
+                        Control system users, MongoDB databases, academic tribes, and administrator settings.
+                    </p>
                 </div>
 
                 <div class="top-nav-controls">
-                    <div class="lang-switcher-wrapper">
-                        <span class="lang-icon">🌐</span>
-                        <select class="lang-select-dropdown" onchange="setLanguage(this.value)">
-                            <option value="en">English</option>
-                            <option value="hi">हिन्दी</option>
-                            <option value="gu">ગુજરાતી</option>
-                        </select>
-                    </div>
+                    <span class="category-tag" style="background: rgba(79,70,229,0.25); color: #a5b4fc; font-weight: 700;">
+                        👑 Master Admin (admin)
+                    </span>
 
-                    <button class="btn btn-outline" onclick="loadAdminStats()">🔄 Refresh System</button>
+                    <button class="btn btn-outline" style="border-radius:12px; font-size:0.85rem;" onclick="refreshCurrentAdminView()">
+                        🔄 Refresh Data
+                    </button>
                 </div>
             </div>
 
-            <!-- Server & Database Banner -->
-            <div class="glass-card" style="padding: 24px; margin-bottom: 24px; border-left: 5px solid var(--blurple);">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 16px;">
-                    <div>
-                        <h3 style="font-weight: 800; margin-bottom: 6px;">🟢 Spring Boot Backend Running</h3>
-                        <p style="font-size: 0.92rem; opacity: 0.85;">
-                            Server Port: <code>http://localhost:8080</code> | Database URI: <code>mongodb://localhost:27017/findmytribe</code>
+            <!-- ========================================== -->
+            <!-- SECTION 1: USER MANAGEMENT & ANALYTICS     -->
+            <!-- ========================================== -->
+            <div id="adminUserSection" class="admin-section-view active">
+                <!-- Server & Database Banner -->
+                <div class="glass-card" style="padding: 22px 26px; margin-bottom: 24px; border-left: 5px solid var(--blurple);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 16px;">
+                        <div>
+                            <h3 style="font-weight: 800; margin-bottom: 4px; font-size: 1.1rem;">🟢 Spring Boot Backend & MongoDB Active</h3>
+                            <p style="font-size: 0.9rem; opacity: 0.85; margin: 0;">
+                                Server Port: <code>http://localhost:8080</code> | Database URI: <code>mongodb://localhost:27017/findmytribe</code>
+                            </p>
+                        </div>
+                        <div style="display:flex; gap: 10px; align-items:center;">
+                            <span class="category-tag" style="background:rgba(16,185,129,0.2); color:#10b981;">Status: 200 OK</span>
+                            <span class="category-tag" style="background:rgba(99,102,241,0.2); color:#818cf8;">MongoDB 27017</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Admin Stat Boxes -->
+                <div class="stats-summary-grid" style="margin-bottom: 28px;">
+                    <div class="glass-card admin-stat-card">
+                        <div class="admin-stat-icon">👥</div>
+                        <div>
+                            <h3 id="adminTotalUsers" style="font-size: 1.6rem; font-weight: 800; margin: 0;">0</h3>
+                            <p style="font-size:0.85rem; opacity:0.8; margin: 2px 0 0 0;">Total Users (MongoDB)</p>
+                        </div>
+                    </div>
+                    <div class="glass-card admin-stat-card">
+                        <div class="admin-stat-icon">🏛️</div>
+                        <div>
+                            <h3 id="adminTotalCommunities" style="font-size: 1.6rem; font-weight: 800; margin: 0;">52</h3>
+                            <p style="font-size:0.85rem; opacity:0.8; margin: 2px 0 0 0;">Active Academic Tribes</p>
+                        </div>
+                    </div>
+                    <div class="glass-card admin-stat-card">
+                        <div class="admin-stat-icon">💬</div>
+                        <div>
+                            <h3 id="adminTotalMessages" style="font-size: 1.6rem; font-weight: 800; margin: 0;">0</h3>
+                            <p style="font-size:0.85rem; opacity:0.8; margin: 2px 0 0 0;">Discussion Messages</p>
+                        </div>
+                    </div>
+                    <div class="glass-card admin-stat-card">
+                        <div class="admin-stat-icon">📌</div>
+                        <div>
+                            <h3 id="adminPinnedMessages" style="font-size: 1.6rem; font-weight: 800; margin: 0;">0</h3>
+                            <p style="font-size:0.85rem; opacity:0.8; margin: 2px 0 0 0;">Pinned Live Feed Items</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Management Table Section -->
+                <div class="glass-card" style="padding: 28px; margin-bottom: 30px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px; flex-wrap:wrap; gap: 14px;">
+                        <div>
+                            <h3 style="font-weight: 800; font-size: 1.15rem; margin: 0 0 4px 0;">👤 Registered MongoDB User Accounts</h3>
+                            <p style="font-size: 0.88rem; opacity: 0.8; margin: 0;">Promote or demote user roles, monitor study stats, and delete accounts.</p>
+                        </div>
+                        <input type="text" id="userSearchInput" class="form-control" style="width: 280px; border-radius: 12px;" placeholder="🔍 Search user by username/email..." oninput="filterAdminUsersTable(this.value)">
+                    </div>
+
+                    <div style="overflow-x: auto;">
+                        <table class="user-table">
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Joined Tribes</th>
+                                    <th>Study Hrs</th>
+                                    <th>Reputation Pts</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminUsersTableBody">
+                                <tr>
+                                    <td colspan="7" class="text-center" style="padding: 30px; opacity: 0.7;">Loading MongoDB database users...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- SECTION 2: TRIBES & COMMUNITY CONTROLS    -->
+            <!-- ========================================== -->
+            <div id="adminTribesSection" class="admin-section-view">
+                <div class="glass-card" style="padding: 28px; margin-bottom: 30px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px; flex-wrap:wrap; gap: 14px;">
+                        <div>
+                            <h3 style="font-weight: 800; font-size: 1.15rem; margin: 0 0 4px 0;">🏛️ Academic Tribes & Discussion Channels Catalog</h3>
+                            <p style="font-size: 0.88rem; opacity: 0.8; margin: 0;">Overview of all 23+ specialized communities, member enrollments, and sub-parts.</p>
+                        </div>
+                        <input type="text" id="tribeSearchInput" class="form-control" style="width: 280px; border-radius: 12px;" placeholder="🔍 Filter tribe by name..." oninput="filterAdminTribes(this.value)">
+                    </div>
+
+                    <div style="overflow-x: auto;">
+                        <table class="user-table">
+                            <thead>
+                                <tr>
+                                    <th>Tribe Name</th>
+                                    <th>Category</th>
+                                    <th>Enrolled Members</th>
+                                    <th>Specialized Sub-Channels</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminTribesTableBody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- SECTION 3: DEDICATED ADMIN SYSTEM SETTINGS -->
+            <!-- ========================================== -->
+            <div id="adminSettingsSection" class="admin-section-view">
+                <div style="display: flex; flex-direction: column; gap: 24px;">
+                    <!-- Database Infrastructure Card -->
+                    <div class="glass-card" style="padding: 28px; border-left: 5px solid #10b981;">
+                        <h3 style="font-weight: 800; font-size: 1.15rem; margin-bottom: 8px;">🗄️ MongoDB Database & Backend Infrastructure</h3>
+                        <p style="font-size: 0.88rem; opacity: 0.85; margin-bottom: 18px;">
+                            Live connection parameters for MongoDB Compass and the Spring Boot container.
+                        </p>
+
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 20px;">
+                            <div style="background: rgba(255,255,255,0.04); padding: 16px; border-radius: 12px; border: 1px solid var(--border-light);">
+                                <span style="font-size: 0.78rem; opacity: 0.7; font-weight:700;">MONGODB HOST & PORT</span>
+                                <p style="font-size: 1.05rem; font-weight: 700; margin: 4px 0 0 0; color: #10b981;">
+                                    <code>localhost:27017</code>
+                                </p>
+                                <span style="font-size: 0.75rem; opacity: 0.7;">Directly connected to MongoDB Compass</span>
+                            </div>
+
+                            <div style="background: rgba(255,255,255,0.04); padding: 16px; border-radius: 12px; border: 1px solid var(--border-light);">
+                                <span style="font-size: 0.78rem; opacity: 0.7; font-weight:700;">DATABASE NAME</span>
+                                <p style="font-size: 1.05rem; font-weight: 700; margin: 4px 0 0 0; color: #38bdf8;">
+                                    <code>findmytribe</code>
+                                </p>
+                                <span style="font-size: 0.75rem; opacity: 0.7;">Collections: Users, Communities, Messages</span>
+                            </div>
+
+                            <div style="background: rgba(255,255,255,0.04); padding: 16px; border-radius: 12px; border: 1px solid var(--border-light);">
+                                <span style="font-size: 0.78rem; opacity: 0.7; font-weight:700;">BACKEND REST SERVER</span>
+                                <p style="font-size: 1.05rem; font-weight: 700; margin: 4px 0 0 0; color: #a5b4fc;">
+                                    <code>http://localhost:8080/api</code>
+                                </p>
+                                <span style="font-size: 0.75rem; opacity: 0.7;">Spring Boot 3.2.3 • Java 17</span>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; gap: 12px; flex-wrap:wrap;">
+                            <button class="btn btn-primary" onclick="testAdminDatabaseConnection()">
+                                🧪 Test MongoDB Connection
+                            </button>
+                            <span id="dbPingResult" style="display:inline-flex; align-items:center; font-size:0.88rem; font-weight:600; margin-left:8px;"></span>
+                        </div>
+                    </div>
+
+                    <!-- Gemini AI System-Wide Configuration Card -->
+                    <div class="glass-card" style="padding: 28px; border-left: 5px solid var(--blurple);">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 12px; margin-bottom: 8px;">
+                            <h3 style="font-weight: 800; font-size: 1.15rem; margin: 0;">🤖 System-Wide Google Gemini REST API Configuration</h3>
+                            <a href="https://aistudio.google.com/app/apikey" target="_blank" class="btn btn-outline" style="font-size:0.82rem; padding: 6px 14px; text-decoration:none;">
+                                🔑 Get Free API Key ↗
+                            </a>
+                        </div>
+                        <p style="font-size: 0.88rem; opacity: 0.85; margin-bottom: 18px;">
+                            Configure the default Gemini API key used by the backend for AI Tutoring, code review, and viva assistance.
+                        </p>
+
+                        <div style="display:flex; gap: 12px; flex-wrap:wrap; margin-bottom: 14px;">
+                            <input type="password" id="adminGeminiApiKeyInput" class="form-control" placeholder="Paste system Google Gemini API key (AIzaSy...)" style="flex:1; min-width:280px; border-radius:12px;">
+                            <button class="btn btn-primary" onclick="saveAdminGeminiKey()">💾 Save Key</button>
+                            <button class="btn btn-outline" onclick="testAdminGeminiKey()">🧪 Test Connection</button>
+                        </div>
+                        <div id="adminGeminiKeyTestResult" style="font-size: 0.88rem; font-weight: 600; margin-bottom: 12px; display:none;"></div>
+                        <p style="font-size: 0.78rem; opacity: 0.75; margin: 0;">
+                            ℹ️ Model Target: <code>gemini-3.8-flash</code> (with automatic high-demand retry & academic fallback engine).
                         </p>
                     </div>
-                    <div style="display:flex; gap: 10px;">
-                        <span class="category-tag">Status: 200 OK</span>
-                        <span class="category-tag" style="background:rgba(99,102,241,0.2); color:#818cf8;">Database: MongoDB 27017</span>
-                    </div>
-                </div>
-            </div>
 
-            <!-- 4 Admin Stat Boxes -->
-            <div class="stats-summary-grid" style="margin-bottom: 28px;">
-                <div class="glass-card admin-stat-card">
-                    <div class="admin-stat-icon">👥</div>
-                    <div>
-                        <h3 id="adminTotalUsers">0</h3>
-                        <p style="font-size:0.85rem; opacity:0.8;">Total Users (MongoDB)</p>
+                    <!-- Algorithm Policy Overview Card -->
+                    <div class="glass-card" style="padding: 28px; border-left: 5px solid #f59e0b;">
+                        <h3 style="font-weight:800; font-size: 1.15rem; margin-bottom: 12px;">⚙️ System Algorithm Engines & Security Rules</h3>
+                        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+                            <div style="background: rgba(255,255,255,0.03); padding: 18px; border-radius: 12px; border: 1px solid var(--border-light);">
+                                <h4 style="color: var(--primary); margin-bottom: 6px; font-weight:700;">1. Reputation Calculation Engine</h4>
+                                <p style="font-size:0.82rem; opacity:0.85; line-height:1.5;">Formula: <code>(Tribes × 10) + (Posts × 15) + (StudyHrs × 25) + (PinnedMsgs × 20) + (DailyNoteBonus × 5)</code></p>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.03); padding: 18px; border-radius: 12px; border: 1px solid var(--border-light);">
+                                <h4 style="color: #10b981; margin-bottom: 6px; font-weight:700;">2. Community Live Feed Algorithm</h4>
+                                <p style="font-size:0.82rem; opacity:0.85; line-height:1.5;">Filters feed by joined tribes only. Prioritizes <code>isPinned: true</code> messages followed by timestamp sorting.</p>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.03); padding: 18px; border-radius: 12px; border: 1px solid var(--border-light);">
+                                <h4 style="color: #f59e0b; margin-bottom: 6px; font-weight:700;">3. 24-Hour Note Expiration Algorithm</h4>
+                                <p style="font-size:0.82rem; opacity:0.85; line-height:1.5;">Strict 100 character limit. Automatically resets and expires after 86,400,000 ms (24 Hours).</p>
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="glass-card admin-stat-card">
-                    <div class="admin-stat-icon">🏛️</div>
-                    <div>
-                        <h3 id="adminTotalCommunities">52</h3>
-                        <p style="font-size:0.85rem; opacity:0.8;">Active Tribes</p>
-                    </div>
-                </div>
-                <div class="glass-card admin-stat-card">
-                    <div class="admin-stat-icon">💬</div>
-                    <div>
-                        <h3 id="adminTotalMessages">0</h3>
-                        <p style="font-size:0.85rem; opacity:0.8;">Discussion Messages</p>
-                    </div>
-                </div>
-                <div class="glass-card admin-stat-card">
-                    <div class="admin-stat-icon">📌</div>
-                    <div>
-                        <h3 id="adminPinnedMessages">0</h3>
-                        <p style="font-size:0.85rem; opacity:0.8;">Pinned Live Feed Items</p>
-                    </div>
-                </div>
-            </div>
 
-            <!-- User Management Section -->
-            <div class="glass-card" style="padding: 28px; margin-bottom: 30px;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px; flex-wrap:wrap; gap: 12px;">
-                    <div>
-                        <h3 style="font-weight: 800;">👤 Registered MongoDB User Management</h3>
-                        <p style="font-size: 0.88rem; opacity: 0.8;">Manage user roles, view real-time statistics, or remove accounts.</p>
-                    </div>
-                    <input type="text" id="userSearchInput" class="form-control" style="width: 260px;" placeholder="Search user by name..." oninput="filterAdminUsersTable(this.value)">
-                </div>
-
-                <div style="overflow-x: auto;">
-                    <table class="user-table">
-                        <thead>
-                            <tr>
-                                <th>Username</th>
-                                <th>Email</th>
-                                <th>Role</th>
-                                <th>Joined Tribes</th>
-                                <th>Study Hrs</th>
-                                <th>Reputation Pts</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="adminUsersTableBody">
-                            <tr>
-                                <td colspan="7" class="text-center" style="padding: 30px; opacity: 0.7;">Loading MongoDB database users...</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- Algorithm Explanation & Control policy -->
-            <div class="glass-card" style="padding: 28px;">
-                <h3 style="font-weight:800; margin-bottom: 12px;">⚙️ Algorithm Engine & Policy Overview</h3>
-                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
-                    <div style="background: rgba(255,255,255,0.03); padding: 18px; border-radius: 12px; border: 1px solid var(--border-light);">
-                        <h4 style="color: var(--primary); margin-bottom: 6px;">1. Reputation Calculation Engine</h4>
-                        <p style="font-size:0.85rem; opacity:0.85;">Formula: <code>(Tribes × 10) + (Posts × 15) + (StudyHrs × 25) + (PinnedMsgs × 20) + (DailyNoteBonus × 5)</code></p>
-                    </div>
-                    <div style="background: rgba(255,255,255,0.03); padding: 18px; border-radius: 12px; border: 1px solid var(--border-light);">
-                        <h4 style="color: #10b981; margin-bottom: 6px;">2. Community Live Feed Algorithm</h4>
-                        <p style="font-size:0.85rem; opacity:0.85;">Filters feed by joined tribes only. Prioritizes <code>isPinned: true</code> messages followed by timestamp sorting.</p>
-                    </div>
-                    <div style="background: rgba(255,255,255,0.03); padding: 18px; border-radius: 12px; border: 1px solid var(--border-light);">
-                        <h4 style="color: #f59e0b; margin-bottom: 6px;">3. 24-Hour Note Expiration Algorithm</h4>
-                        <p style="font-size:0.85rem; opacity:0.85;">Strict 100 character limit. Automatically resets and expires after 86,400,000 ms (24 Hours).</p>
+                    <!-- Administrator Account Card -->
+                    <div class="glass-card" style="padding: 24px 28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 16px;">
+                        <div>
+                            <h4 style="font-weight: 800; margin-bottom: 4px;">👑 Active Admin Session: <code>admin</code></h4>
+                            <p style="font-size: 0.85rem; opacity: 0.75; margin: 0;">Full read/write permissions for MongoDB collections, user role assignments, and system logs.</p>
+                        </div>
+                        <button class="btn btn-outline" style="color:#ef4444; border-color:rgba(239,68,68,0.4);" onclick="adminLogout()">
+                            🚪 Logout Admin
+                        </button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <script src="i18n.js?v=5"></script>
-    <script src="app.js?v=5"></script>
+    <script src="i18n.js?v=25"></script>
+    <script src="app.js?v=25"></script>
     <script>
+        function switchAdminSection(sectionId, navElem) {
+            document.querySelectorAll('.admin-section-view').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.admin-nav-item').forEach(n => n.classList.remove('active'));
+
+            const target = document.getElementById(sectionId);
+            if (target) target.classList.add('active');
+
+            if (navElem) navElem.classList.add('active');
+
+            const subtitle = document.getElementById('adminHeaderSubtitle');
+            if (sectionId === 'adminSettingsSection') {
+                if (subtitle) subtitle.textContent = 'Configure MongoDB connection parameters, system-level Gemini API key, and algorithm rules.';
+                loadAdminSettingsData();
+            } else if (sectionId === 'adminTribesSection') {
+                if (subtitle) subtitle.textContent = 'Overview of all academic communities, member counts, and specialized sub-channel topics.';
+                renderAdminTribesTable();
+            } else {
+                if (subtitle) subtitle.textContent = 'Control system stats, MongoDB databases, users, and community feed policies.';
+                loadAdminStats();
+            }
+        }
+
+        function refreshCurrentAdminView() {
+            const activeSection = document.querySelector('.admin-section-view.active');
+            if (activeSection && activeSection.id === 'adminSettingsSection') {
+                loadAdminSettingsData();
+            } else if (activeSection && activeSection.id === 'adminTribesSection') {
+                renderAdminTribesTable();
+            } else {
+                loadAdminStats();
+            }
+        }
+
+        function renderAdminTribesTable(filterQuery = '') {
+            const tbody = document.getElementById('adminTribesTableBody');
+            if (!tbody || typeof ALL_DEPARTMENTS === 'undefined') return;
+
+            let list = ALL_DEPARTMENTS;
+            if (filterQuery) {
+                const q = filterQuery.toLowerCase().trim();
+                list = list.filter(t => t.name.toLowerCase().includes(q) || t.category.toLowerCase().includes(q));
+            }
+
+            tbody.innerHTML = list.map(t => {
+                const subParts = (typeof getTribeSubParts === 'function') ? getTribeSubParts(t.name) : [];
+                const subPartsPills = subParts.slice(0, 3).map(sp => 
+                    `<span style="display:inline-flex; align-items:center; gap:3px; padding:2px 8px; border-radius:10px; font-size:0.75rem; background:rgba(99,102,241,0.15); margin-right:4px;">${sp.icon} ${escapeHtml(sp.name)}</span>`
+                ).join('');
+
+                return `
+                <tr>
+                    <td><strong>${escapeHtml(t.name)}</strong></td>
+                    <td><span class="category-tag">${escapeHtml(t.category)}</span></td>
+                    <td>👥 ${t.members || 2400} members</td>
+                    <td>${subPartsPills}</td>
+                    <td>
+                        <a href="community.html?id=${encodeURIComponent(t.name)}" target="_blank" class="btn btn-outline" style="padding: 4px 10px; font-size: 0.78rem;">
+                            💬 Open Chat Room ↗
+                        </a>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        function filterAdminTribes(query) {
+            renderAdminTribesTable(query);
+        }
+
+        async function testAdminDatabaseConnection() {
+            const resElem = document.getElementById('dbPingResult');
+            if (!resElem) return;
+            resElem.innerHTML = '<i>⏳ Pinging MongoDB...</i>';
+            resElem.style.color = '#38bdf8';
+
+            try {
+                const res = await fetch(`${API_BASE}/admin/status`);
+                if (res.ok) {
+                    const data = await res.json();
+                    resElem.innerHTML = `✅ <strong>Connected:</strong> MongoDB 27017 active (${data.totalUsers || 0} Users, ${data.totalCommunities || 0} Tribes)`;
+                    resElem.style.color = '#10b981';
+                } else {
+                    resElem.innerHTML = `⚠️ Backend returned status: ${res.status}`;
+                    resElem.style.color = '#f59e0b';
+                }
+            } catch (err) {
+                resElem.innerHTML = `❌ Cannot reach backend at http://localhost:8080`;
+                resElem.style.color = '#ef4444';
+            }
+        }
+
+        function loadAdminSettingsData() {
+            const input = document.getElementById('adminGeminiApiKeyInput');
+            if (input) {
+                const savedKey = localStorage.getItem('geminiApiKey') || '';
+                input.value = savedKey;
+            }
+        }
+
+        function saveAdminGeminiKey() {
+            const input = document.getElementById('adminGeminiApiKeyInput');
+            if (!input) return;
+            const key = input.value.trim();
+            if (key) {
+                localStorage.setItem('geminiApiKey', key);
+                alert("🟢 System Gemini API Key saved successfully!");
+            } else {
+                localStorage.removeItem('geminiApiKey');
+                alert("Gemini API key removed.");
+            }
+        }
+
+        async function testAdminGeminiKey() {
+            const input = document.getElementById('adminGeminiApiKeyInput');
+            const key = (input ? input.value.trim() : '') || localStorage.getItem('geminiApiKey') || '';
+            const resDiv = document.getElementById('adminGeminiKeyTestResult');
+            if (!resDiv) return;
+
+            resDiv.style.display = 'block';
+            resDiv.innerHTML = '<i>⏳ Testing connection with Google Gemini REST API...</i>';
+            resDiv.style.color = '#38bdf8';
+
+            try {
+                const res = await fetch(`${API_BASE}/integrations/ai-key/test`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ apiKey: key })
+                });
+                const data = await res.json();
+                if (data.valid) {
+                    resDiv.innerHTML = '✅ ' + data.message;
+                    resDiv.style.color = '#10b981';
+                } else {
+                    resDiv.innerHTML = '❌ ' + (data.error || 'Key validation failed.');
+                    resDiv.style.color = '#ef4444';
+                }
+            } catch (err) {
+                resDiv.innerHTML = '❌ Connection failed with backend API at http://localhost:8080';
+                resDiv.style.color = '#ef4444';
+            }
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
-            verifyAdminAccessOrPrompt();
+            const adminToken = sessionStorage.getItem('adminToken') || localStorage.getItem('adminToken');
+            const user = (typeof getCurrentUser === 'function') ? getCurrentUser() : null;
+            if (!adminToken || !user || user.role !== 'ADMIN') {
+                window.location.href = 'admin-login.html';
+                return;
+            }
+            loadAdminStats();
         });
     </script>
 </body>

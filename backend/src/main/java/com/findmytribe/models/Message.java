@@ -19,7 +19,7 @@ public class Message {
     private String pinnedBy;
     private String imageUrl;
     private String videoUrl;
-
+    private String subPart;
     public Message() {}
 
     public String getId() {
@@ -90,8 +90,16 @@ public class Message {
         return isPinned;
     }
 
+    public boolean getIsPinned() {
+        return isPinned;
+    }
+
     public void setPinned(boolean pinned) {
-        isPinned = pinned;
+        this.isPinned = pinned;
+    }
+
+    public void setIsPinned(boolean isPinned) {
+        this.isPinned = isPinned;
     }
 
     public String getPinnedBy() {
@@ -116,5 +124,13 @@ public class Message {
 
     public void setVideoUrl(String videoUrl) {
         this.videoUrl = videoUrl;
+    }
+
+    public String getSubPart() {
+        return subPart;
+    }
+
+    public void setSubPart(String subPart) {
+        this.subPart = subPart;
     }
 }

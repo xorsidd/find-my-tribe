@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Community Room - FindMyTribe</title>
-    <link rel="stylesheet" href="styles.css?v=5">
+    <link rel="stylesheet" href="styles.css?v=11">
     <style>
         .pinned-badge {
             display: inline-flex;
@@ -32,7 +32,7 @@
         }
         .message-media-img {
             max-width: 100%;
-            max-height: 280px;
+            max-height: 320px;
             border-radius: 12px;
             margin-top: 10px;
             object-fit: cover;
@@ -40,7 +40,7 @@
         }
         .message-media-video {
             max-width: 100%;
-            max-height: 280px;
+            max-height: 320px;
             border-radius: 12px;
             margin-top: 10px;
             border: 1px solid var(--border-light);
@@ -97,84 +97,227 @@
         </div>
     </div>
 
-    <script src="i18n.js?v=5"></script>
-    <script src="app.js?v=5"></script>
+    <script src="i18n.js?v=11"></script>
+    <script src="app.js?v=11"></script>
     <script>
         let currentTribeName = '';
+        let currentActiveSubPart = 'all';
+
+        function switchSubPartChannel(subName) {
+            currentActiveSubPart = subName;
+            renderCommunityView();
+            loadCommunityMessagesFromApi(currentTribeName, currentActiveSubPart);
+        }
 
         function renderCommunityView() {
             const urlParams = new URLSearchParams(window.location.search);
             currentTribeName = urlParams.get('id') || 'Java Developers';
+            const urlSub = urlParams.get('sub');
+            if (urlSub && currentActiveSubPart === 'all') {
+                currentActiveSubPart = urlSub;
+            }
+
             const content = document.getElementById('communityContent');
             const headerTitle = document.getElementById('communityHeaderTitle');
 
-            const tribe = ALL_DEPARTMENTS.find(d => d.name === currentTribeName) || {name: currentTribeName, category: 'General', img: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=500&auto=format&fit=crop'};
+            const tribe = ALL_DEPARTMENTS.find(d => d.name === currentTribeName) || {
+                name: currentTribeName,
+                category: 'General',
+                img: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=500&auto=format&fit=crop',
+                members: 2450
+            };
+
+            const currentLang = typeof getLanguage === 'function' ? getLanguage() : (localStorage.getItem('app_language') || 'en');
             const translatedName = translateDepartmentName(tribe.name);
+            const translatedCategory = translateCategoryName(tribe.category);
             headerTitle.textContent = translatedName;
 
             const user = getCurrentUser();
             const isJoined = user && user.joinedCommunities && user.joinedCommunities.includes(currentTribeName);
 
+            const subParts = (typeof getTribeSubParts === 'function') ? getTribeSubParts(tribe.name) : [];
+
             let discussionPanelHtml = '';
 
             if (isJoined) {
+                // Determine active channel details
+                let activeSubPartObj = subParts.find(sp => sp.name.toLowerCase() === currentActiveSubPart.toLowerCase() || sp.id === currentActiveSubPart);
+                if (!activeSubPartObj && currentActiveSubPart !== 'all') {
+                    activeSubPartObj = subParts[0];
+                    currentActiveSubPart = activeSubPartObj ? activeSubPartObj.name : 'all';
+                }
+
+                const activeChannelDisplayName = (currentActiveSubPart === 'all')
+                    ? (currentLang === 'hi' ? '🌟 सभी उप-भाग' : (currentLang === 'gu' ? '🌟 તમામ ચેનલ્સ' : '🌟 All Channels'))
+                    : (activeSubPartObj
+                        ? ((currentLang === 'hi' && activeSubPartObj.name_hi) ? activeSubPartObj.name_hi : ((currentLang === 'gu' && activeSubPartObj.name_gu) ? activeSubPartObj.name_gu : activeSubPartObj.name))
+                        : currentActiveSubPart);
+
+                const activeChannelDesc = (currentActiveSubPart === 'all')
+                    ? (currentLang === 'hi' ? 'सभी विषयों और चैनलों के संयुक्त संदेश प्रदर्शित हो रहे हैं।' : (currentLang === 'gu' ? 'તમામ ચેનલોના સંદેશા પ્રદર્શિત થઈ રહ્યા છે.' : 'Showing combined live feed across all topic channels.'))
+                    : (activeSubPartObj
+                        ? ((currentLang === 'hi' && activeSubPartObj.desc_hi) ? activeSubPartObj.desc_hi : ((currentLang === 'gu' && activeSubPartObj.desc_gu) ? activeSubPartObj.desc_gu : activeSubPartObj.desc))
+                        : '');
+
+                const whichChannelHeading = (currentLang === 'hi')
+                    ? `🎯 इस समुदाय (${escapeHtml(translatedName)}) में आप किस उप-भाग में चर्चा करेंगे?`
+                    : ((currentLang === 'gu')
+                        ? `🎯 આ સમુદાય (${escapeHtml(translatedName)}) માં તમે કયા પેટા-વિષયમાં ચર્ચા કરશો?`
+                        : `🎯 In this tribe (${escapeHtml(translatedName)}), which channel are you going to chat in?`);
+
+                const whichChannelSubtitle = (currentLang === 'hi')
+                    ? `लक्षित अध्ययन चर्चा, संदेह समाधान और प्रोजेक्ट्स के लिए विशिष्ट उप-भाग चैनल चुनें:`
+                    : ((currentLang === 'gu')
+                        ? `કેન્દ્રિત ચર્ચા અને પ્રોજેક્ટ્સ માટે વિશિષ્ટ ચેનલ પસંદ કરો:`
+                        : `Select a specialized sub-channel for targeted topic discussions, Q&A, and collaboration:`);
+
+                const allChannelsText = (currentLang === 'hi') ? '🌟 सभी उप-भाग' : (currentLang === 'gu' ? '🌟 તમામ ચેનલ્સ' : '🌟 All Channels');
+
+                // Build sub-part pill buttons
+                let subPartPillsHtml = `
+                <button type="button" class="subpart-pill ${(currentActiveSubPart === 'all') ? 'active' : ''}" onclick="switchSubPartChannel('all')">
+                    ${allChannelsText}
+                </button>`;
+
+                subParts.forEach(sp => {
+                    const spDisplayName = (currentLang === 'hi' && sp.name_hi) ? sp.name_hi : ((currentLang === 'gu' && sp.name_gu) ? sp.name_gu : sp.name);
+                    const isPillActive = (currentActiveSubPart.toLowerCase() === sp.name.toLowerCase() || currentActiveSubPart === sp.id) ? 'active' : '';
+                    subPartPillsHtml += `
+                    <button type="button" class="subpart-pill ${isPillActive}" onclick="switchSubPartChannel('${escapeHtml(sp.name)}')" title="${escapeHtml(sp.desc || '')}">
+                        <span>${sp.icon}</span> <span>${escapeHtml(spDisplayName)}</span>
+                    </button>`;
+                });
+
+                const inputPlaceholder = (currentLang === 'hi')
+                    ? `[${activeChannelDisplayName}] में संदेश लिखें...`
+                    : ((currentLang === 'gu') ? `[${activeChannelDisplayName}] માં સંદેશ લખો...` : `Write a message in [${activeChannelDisplayName}]...`);
+
+                const welcomeChannelMsg = (currentLang === 'hi')
+                    ? `👋 <strong>${escapeHtml(translatedName)}</strong> चर्चा कक्ष में स्वागत है! आप वर्तमान में <strong>[${escapeHtml(activeChannelDisplayName)}]</strong> चैनल में बातचीत कर रहे हैं।`
+                    : ((currentLang === 'gu')
+                        ? `👋 <strong>${escapeHtml(translatedName)}</strong> ચર્ચા ખંડમાં સ્વાગત છે! તમે હાલમાં <strong>[${escapeHtml(activeChannelDisplayName)}]</strong> ચેનલમાં છો.`
+                        : `👋 Welcome to <strong>${escapeHtml(translatedName)}</strong>! You are currently active in <strong>[${escapeHtml(activeChannelDisplayName)}]</strong>.`);
+
                 discussionPanelHtml = `
-                <div class="glass-card chat-container" style="flex: 2; min-width: 320px; height: 600px; display:flex; flex-direction:column;">
-                    <div style="padding: 16px 20px; border-bottom: 1px solid var(--border-light); display:flex; justify-content:space-between; align-items:center;">
-                        <h3 style="font-weight:700;">💬 ${translatedName} - Discussion & Media Room</h3>
-                        <span class="category-tag" style="background:rgba(16,185,129,0.2); color:#10b981;">✓ Member Unlocked</span>
-                    </div>
-
-                    <div class="chat-messages" id="groupChatMessages" style="flex: 1; overflow-y: auto; padding: 20px; display:flex; flex-direction:column;">
-                        <div class="glass-card message-bubble bot" style="align-self: flex-start;">
-                            👋 Welcome to <strong>${translatedName}</strong>! Post text, images, or video links and pin key notes for the community live feed.
-                        </div>
-                    </div>
-
-                    <!-- Input Bar with Media Attachments & Pin Option -->
-                    <div class="chat-input-bar" style="display:flex; flex-direction:column; gap:10px; padding: 16px 20px; background: rgba(0,0,0,0.2);">
-                        <!-- Optional Media URL Bar -->
-                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                            <input type="text" id="groupImageInput" class="form-control" style="flex:1; font-size:0.82rem;" placeholder="🖼️ Image URL (optional)...">
-                            <input type="text" id="groupVideoInput" class="form-control" style="flex:1; font-size:0.82rem;" placeholder="🎥 Video URL (mp4/YouTube embed)...">
-                        </div>
-
-                        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-                            <div style="display:flex; align-items:center; gap: 8px; font-size:0.85rem; opacity:0.9;">
-                                <input type="checkbox" id="pinMessageCheckbox" style="width:16px; height:16px;">
-                                <label for="pinMessageCheckbox" style="margin:0; cursor:pointer;">📌 Pin Message (+20 Rep Pts)</label>
+                <div style="flex: 2; min-width: 320px; display:flex; flex-direction:column; gap:16px;">
+                    <!-- Sub-Parts Interactive Selector Bar -->
+                    <div class="glass-card subparts-selector-bar">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom: 12px;">
+                            <div>
+                                <h3 style="font-weight: 800; font-size: 1.05rem; margin: 0 0 4px 0; color: var(--primary);">
+                                    ${whichChannelHeading}
+                                </h3>
+                                <p style="font-size: 0.85rem; opacity: 0.85; margin: 0;">
+                                    ${whichChannelSubtitle}
+                                </p>
                             </div>
-                            <div style="display:flex; gap:10px; flex:1; min-width:260px;">
-                                <input type="text" id="groupChatInput" class="form-control" placeholder="Write a message to the group..." onkeypress="if(event.key==='Enter') sendCommunityMessage()">
-                                <button class="btn btn-primary" onclick="sendCommunityMessage()">Send</button>
+                            <span class="category-tag" style="background:rgba(99,102,241,0.2); color:var(--primary); font-weight:700;">
+                                📍 ${currentLang === 'hi' ? 'सक्रिय' : 'Active'}: ${escapeHtml(activeChannelDisplayName)}
+                            </span>
+                        </div>
+                        <div class="subparts-pills-list">
+                            ${subPartPillsHtml}
+                        </div>
+                    </div>
+
+                    <!-- Chat Container -->
+                    <div class="glass-card chat-container" style="height: 640px; display:flex; flex-direction:column;">
+                        <div style="padding: 16px 20px; border-bottom: 1px solid var(--border-light); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                            <div>
+                                <h3 style="font-weight:700; margin:0;">💬 ${escapeHtml(translatedName)} › <span style="color:var(--primary); font-weight:800;">${escapeHtml(activeChannelDisplayName)}</span></h3>
+                                <p style="font-size:0.8rem; opacity:0.75; margin:3px 0 0 0;">📍 ${escapeHtml(activeChannelDesc)}</p>
+                            </div>
+                            <span class="category-tag" style="background:rgba(16,185,129,0.2); color:#10b981;">✓ ${currentLang === 'hi' ? 'सदस्य अनलॉक' : 'Member Unlocked'}</span>
+                        </div>
+
+                        <div class="chat-messages" id="groupChatMessages" style="flex: 1; overflow-y: auto; padding: 20px; display:flex; flex-direction:column;">
+                            <div class="glass-card message-bubble bot" style="align-self: flex-start;">
+                                ${welcomeChannelMsg}
+                            </div>
+                        </div>
+
+                        <!-- Input Bar with Direct File Pickers & Pin Option -->
+                        <div class="chat-input-bar" style="display:flex; flex-direction:column; gap:10px; padding: 16px 20px; background: rgba(0,0,0,0.2);">
+                            <!-- Media Preview Bar for Selected File -->
+                            <div id="chatMediaPreviewBar" style="display:none; align-items:center; justify-content:space-between; padding: 8px 14px; background: rgba(79,70,229,0.15); border-radius: 10px; border: 1px solid var(--border-light);">
+                                <div style="display:flex; align-items:center; gap: 10px; font-size: 0.85rem;" id="chatMediaPreviewContent"></div>
+                                <button type="button" class="btn btn-outline" style="padding: 2px 8px; font-size: 0.75rem; color:#ef4444; border-color: rgba(239,68,68,0.3);" onclick="clearChatMediaFile()">❌ ${currentLang === 'hi' ? 'फ़ाइल हटाएं' : 'Remove File'}</button>
+                            </div>
+
+                            <!-- Direct File Attachment Buttons -->
+                            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                                <input type="file" id="groupImageFileInput" accept="image/*" style="display:none;" onchange="handleChatImageFile(this)">
+                                <label for="groupImageFileInput" class="btn btn-outline" style="padding: 6px 14px; font-size:0.84rem; cursor:pointer; margin:0;">
+                                    📷 ${currentLang === 'hi' ? 'छवि संलग्न करें' : 'Attach Image File'}
+                                </label>
+
+                                <input type="file" id="groupVideoFileInput" accept="video/*" style="display:none;" onchange="handleChatVideoFile(this)">
+                                <label for="groupVideoFileInput" class="btn btn-outline" style="padding: 6px 14px; font-size:0.84rem; cursor:pointer; margin:0;">
+                                    🎥 ${currentLang === 'hi' ? 'वीडियो संलग्न करें' : 'Attach Video File'}
+                                </label>
+
+                                <span style="font-size:0.8rem; opacity:0.75;">${currentLang === 'hi' ? 'डिवाइस से फ़ाइलें चुनें' : 'Select files from device (No URLs needed)'}</span>
+                            </div>
+
+                            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                                <div style="display:flex; align-items:center; gap: 8px; font-size:0.85rem; opacity:0.9;">
+                                    <input type="checkbox" id="pinMessageCheckbox" style="width:16px; height:16px;">
+                                    <label for="pinMessageCheckbox" style="margin:0; cursor:pointer;">📌 ${currentLang === 'hi' ? 'संदेश पिन करें (+२० अंक)' : 'Pin Message (+20 Rep Pts)'}</label>
+                                </div>
+                                <div style="display:flex; gap:10px; flex:1; min-width:260px;">
+                                    <input type="text" id="groupChatInput" class="form-control" placeholder="${escapeHtml(inputPlaceholder)}" onkeypress="if(event.key==='Enter') sendCommunityMessage()">
+                                    <button class="btn btn-primary" onclick="sendCommunityMessage()">${currentLang === 'hi' ? 'संदेश भेजें' : 'Send Message'}</button>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>`;
             } else {
+                const lockedSubPartsPreview = subParts.map(sp => {
+                    const spDisplayName = (currentLang === 'hi' && sp.name_hi) ? sp.name_hi : ((currentLang === 'gu' && sp.name_gu) ? sp.name_gu : sp.name);
+                    return `<span class="subpart-pill" style="cursor:default; opacity:0.85; margin:3px;">${sp.icon} ${escapeHtml(spDisplayName)}</span>`;
+                }).join(' ');
+
                 discussionPanelHtml = `
-                <div class="glass-card chat-container" style="flex: 2; min-width: 320px; height: 500px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:40px;">
-                    <div style="font-size: 3.5rem; margin-bottom: 16px;">🔒</div>
-                    <h2 style="font-weight:800; margin-bottom: 8px;">Tribe Membership Required</h2>
-                    <p style="opacity:0.85; max-width: 440px; margin-bottom: 24px; line-height: 1.6;">
-                        You must join the <strong>${translatedName}</strong> tribe to unlock the discussion room, post text/images/videos, and view pinned notes!
+                <div class="glass-card chat-container" style="flex: 2; min-width: 320px; min-height: 520px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:36px;">
+                    <div style="font-size: 3.5rem; margin-bottom: 14px;">🔒</div>
+                    <h2 style="font-weight:800; margin-bottom: 8px;">${currentLang === 'hi' ? 'समुदाय सदस्यता आवश्यक है' : 'Tribe Membership Required'}</h2>
+                    <p style="opacity:0.85; max-width: 480px; margin-bottom: 18px; line-height: 1.6;">
+                        ${currentLang === 'hi'
+                            ? `चर्चा कक्ष, सभी उप-भाग चैनलों में बातचीत, मीडिया साझा करने और नोट्स देखने के लिए <strong>${escapeHtml(translatedName)}</strong> समुदाय में शामिल हों!`
+                            : `You must join the <strong>${escapeHtml(translatedName)}</strong> tribe to unlock the discussion room, specialized sub-part channels, and pinned notes!`}
                     </p>
-                    <button class="btn btn-primary" style="padding: 14px 32px; font-size:1.05rem; border-radius:30px;" onclick="joinTribe('${tribe.name}')">➕ Join ${translatedName} Tribe to Unlock Chat</button>
+                    
+                    <div style="margin-bottom: 24px; max-width: 520px;">
+                        <p style="font-size:0.82rem; font-weight:700; opacity:0.75; margin-bottom:8px;">
+                            ${currentLang === 'hi' ? 'इस समुदाय में उपलब्ध चर्चा उप-भाग / चैनल:' : 'Available sub-part discussion channels in this tribe:'}
+                        </p>
+                        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:6px;">
+                            ${lockedSubPartsPreview}
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" style="padding: 14px 34px; font-size:1.05rem; border-radius:30px;" onclick="joinTribe('${tribe.name}')">
+                        ${currentLang === 'hi' ? `➕ ${escapeHtml(translatedName)} समुदाय में जुड़ें` : `➕ Join ${escapeHtml(translatedName)} Tribe to Unlock Chat`}
+                    </button>
                 </div>`;
             }
+
+            const membersCount = typeof translateNumbers === 'function' ? translateNumbers(tribe.members || 2400, currentLang) : (tribe.members || 2400);
+            const membersLabel = typeof t === 'function' ? t('unit.members', 'members enrolled') : 'members enrolled';
 
             content.innerHTML = `
             <div class="glass-card" style="padding: 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-bottom: 24px;">
                 <img src="${tribe.img}" onerror="this.src='https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=500&auto=format&fit=crop'" style="width: 120px; height: 120px; border-radius: 16px; object-fit: cover;">
                 <div style="flex:1;">
-                    <span class="category-tag">${tribe.category}</span>
-                    <h1 style="font-size: 1.8rem; font-weight:800; margin: 4px 0;">${translatedName}</h1>
-                    <p style="opacity: 0.85; margin-bottom: 12px;">👥 ${tribe.members || 1200} members enrolled</p>
-                    <div style="display:flex; gap:12px;">
+                    <span class="category-tag">${escapeHtml(translatedCategory)}</span>
+                    <h1 style="font-size: 1.8rem; font-weight:800; margin: 4px 0;">${escapeHtml(translatedName)}</h1>
+                    <p style="opacity: 0.85; margin-bottom: 12px;">👥 ${membersCount} ${membersLabel}</p>
+                    <div style="display:flex; gap:12px; flex-wrap:wrap;">
                         <button class="btn ${isJoined ? 'btn-outline' : 'btn-primary'}" onclick="${isJoined ? `leaveTribe('${tribe.name}')` : `joinTribe('${tribe.name}')`}">
-                            ${isJoined ? '✓ Joined Tribe (Leave)' : '➕ Join Tribe'}
+                            ${isJoined ? (currentLang === 'hi' ? '✓ जुड़े हुए हैं (छोड़ें)' : '✓ Joined Tribe (Leave)') : (currentLang === 'hi' ? '➕ समुदाय में जुड़ें' : '➕ Join Tribe')}
                         </button>
-                        <button class="btn btn-outline" onclick="window.location.href='mytribes.html'">← Back to My Tribes</button>
+                        <button class="btn btn-outline" onclick="window.location.href='mytribes.html'">${currentLang === 'hi' ? '← मेरे समुदाय पर वापस' : '← Back to My Tribes'}</button>
                     </div>
                 </div>
             </div>
@@ -184,28 +327,28 @@
                 
                 <!-- Active Members Panel -->
                 <div class="glass-card" style="flex: 1; min-width: 260px; padding: 24px; height: fit-content;">
-                    <h3 style="margin-bottom: 16px; font-weight:800;">🟢 Active Tribe Members</h3>
+                    <h3 style="margin-bottom: 16px; font-weight:800;">${currentLang === 'hi' ? '🟢 सक्रिय समुदाय सदस्य' : '🟢 Active Tribe Members'}</h3>
                     <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 14px;">
                         <li style="display: flex; align-items: center; justify-content: space-between;">
                             <div style="display: flex; align-items: center; gap: 10px;">
                                 <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop" style="width:34px; height:34px; border-radius:50%; object-fit:cover;"> 
                                 <span>Sneha (Lead) 👑</span>
                             </div>
-                            <button class="btn btn-outline" style="padding: 4px 10px; font-size: 0.8em;" onclick="directMessage('Sneha')">DM</button>
+                            <span class="category-tag" style="font-size:0.72rem;">${currentLang === 'hi' ? 'ऑनलाइन' : 'Online'}</span>
                         </li>
                         <li style="display: flex; align-items: center; justify-content: space-between;">
                             <div style="display: flex; align-items: center; gap: 10px;">
                                 <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop" style="width:34px; height:34px; border-radius:50%; object-fit:cover;"> 
                                 <span>Arjun</span>
                             </div>
-                            <button class="btn btn-outline" style="padding: 4px 10px; font-size: 0.8em;" onclick="directMessage('Arjun')">DM</button>
+                            <span class="category-tag" style="font-size:0.72rem;">${currentLang === 'hi' ? 'ऑनलाइन' : 'Online'}</span>
                         </li>
                     </ul>
                 </div>
             </div>`;
 
             if (isJoined) {
-                loadCommunityMessagesFromApi(currentTribeName);
+                loadCommunityMessagesFromApi(currentTribeName, currentActiveSubPart);
             }
         }
 

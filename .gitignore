@@ -7,18 +7,31 @@
 *.pfx
 *.p12
 
-# Logs
+# Binaries & Executables
+*.exe
+*.dll
+*.so
+*.dylib
+cloudflared*
+
+# Logs & Debugging
 *.log
 logs/
 logs.txt
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-# Maven build artifacts
+# Maven & Build artifacts
 target/
 **/target/
 *.class
 *.jar
 *.war
 *.ear
+
+# Node & Frontend dependencies
+node_modules/
 
 # IDE & Editor settings
 .idea/
@@ -38,4 +51,3 @@ target/
 .DS_Store
 Thumbs.db
 desktop.ini
-cloudflared.exe

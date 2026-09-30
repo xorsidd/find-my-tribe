@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal Login - FindMyTribe</title>
+    <link rel="stylesheet" href="styles.css?v=25">
+    <style>
+        .admin-auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #090d16 0%, #1e1b4b 50%, #064e3b 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .admin-card {
+            width: 100%;
+            max-width: 460px;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            border-radius: 28px;
+            padding: 42px 38px;
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7), 0 0 35px rgba(99, 102, 241, 0.2);
+            color: #f8fafc;
+            position: relative;
+            z-index: 2;
+        }
+
+        .admin-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 30px;
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            color: #a5b4fc;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .admin-alert-box {
+            display: none;
+            padding: 14px 18px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            line-height: 1.5;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <div class="admin-auth-container">
+        <!-- Ambient decorative blur elements -->
+        <div class="auth-glow-orb auth-glow-orb-1" style="background: radial-gradient(circle, rgba(99, 102, 241, 0.5) 0%, transparent 70%);"></div>
+        <div class="auth-glow-orb auth-glow-orb-2" style="background: radial-gradient(circle, rgba(16, 185, 129, 0.4) 0%, transparent 70%);"></div>
+
+        <div class="admin-card">
+            <!-- Header Brand & Security Badge -->
+            <div style="text-align: center;">
+                <div class="admin-badge">
+                    <span>🛡️</span> <span>SYSTEM ADMINISTRATOR CONTROL</span>
+                </div>
+                <h1 style="font-size: 1.85rem; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.3px;">
+                    Admin Login 🛠️
+                </h1>
+                <p style="font-size: 0.9rem; opacity: 0.8; margin-bottom: 24px; line-height: 1.5;">
+                    Authorized personnel only. Access MongoDB user management, live analytics, and system controls.
+                </p>
+            </div>
+
+            <!-- In-page Status / Error Alert Box -->
+            <div id="adminAlertBox" class="admin-alert-box"></div>
+
+            <form onsubmit="adminLogin(event)">
+                <!-- Admin Username / ID -->
+                <div class="form-group" style="margin-bottom: 18px;">
+                    <label for="adminUsername" style="display:block; font-size:0.88rem; font-weight:600; margin-bottom:8px; color:#cbd5e1;">
+                        Administrator ID / Username
+                    </label>
+                    <div class="input-icon-group">
+                        <span class="input-icon-left">🛡️</span>
+                        <input 
+                            type="text" 
+                            id="adminUsername" 
+                            class="form-control input-with-icon" 
+                            placeholder="Enter Admin ID" 
+                            value="admin"
+                            required 
+                            autocomplete="username"
+                        >
+                    </div>
+                </div>
+
+                <!-- Admin Password -->
+                <div class="form-group" style="margin-bottom: 22px;">
+                    <label for="adminPassword" style="display:block; font-size:0.88rem; font-weight:600; margin-bottom:8px; color:#cbd5e1;">
+                        Administrator Password
+                    </label>
+                    <div class="input-icon-group">
+                        <span class="input-icon-left">🔒</span>
+                        <input 
+                            type="password" 
+                            id="adminPassword" 
+                            class="form-control input-with-icon" 
+                            placeholder="Enter Admin Password" 
+                            value="admin123"
+                            required 
+                            autocomplete="current-password"
+                        >
+                        <button 
+                            type="button" 
+                            class="password-toggle-btn" 
+                            onclick="togglePasswordVisibility('adminPassword', this)" 
+                            title="Show / Hide Password"
+                        >
+                            👁️
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="auth-submit-btn" style="background: linear-gradient(135deg, #4f46e5 0%, #10b981 100%);">
+                    <span>Authenticate & Open Admin Dashboard</span>
+                    <span style="font-size: 1.2rem;">→</span>
+                </button>
+            </form>
+
+            <!-- Default Credentials Quick Guide -->
+            <div style="margin-top: 24px; padding: 14px 18px; border-radius: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); font-size: 0.84rem; text-align: center;">
+                <span style="color:#a5b4fc; font-weight:700;">🔑 Default Admin Credentials:</span><br>
+                <code style="background: rgba(0,0,0,0.4); padding: 2px 8px; border-radius: 6px; color:#38bdf8; font-size: 0.88rem;">ID: admin</code> | 
+                <code style="background: rgba(0,0,0,0.4); padding: 2px 8px; border-radius: 6px; color:#38bdf8; font-size: 0.88rem;">Password: admin123</code>
+            </div>
+
+            <!-- Navigation Links -->
+            <div style="text-align: center; margin-top: 22px; display:flex; flex-direction:column; gap:8px;">
+                <a href="login.html" style="font-size: 0.88rem; color: #818cf8; text-decoration:none; font-weight:600;">
+                    ← Back to Student Login
+                </a>
+                <a href="home.html" style="font-size: 0.82rem; opacity: 0.6; color: #f8fafc; text-decoration:none;">
+                    Return to Main Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="i18n.js?v=25"></script>
+    <script src="app.js?v=25"></script>
+    <script>
+        function togglePasswordVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.textContent = '🙈';
+                btn.title = 'Hide Password';
+            } else {
+                input.type = 'password';
+                btn.textContent = '👁️';
+                btn.title = 'Show Password';
+            }
+        }
+
+        async function adminLogin(event) {
+            event.preventDefault();
+            const id = document.getElementById('adminUsername').value.trim();
+            const pass = document.getElementById('adminPassword').value;
+            const alertBox = document.getElementById('adminAlertBox');
+
+            if (alertBox) alertBox.style.display = 'none';
+
+            try {
+                const res = await fetch(`${API_BASE}/auth/login`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ username: id, password: pass })
+                });
+
+                const data = await res.json().catch(() => ({}));
+
+                if (res.ok && data) {
+                    if (data.user && data.user.role === 'ADMIN') {
+                        // Store verified Admin session
+                        sessionStorage.setItem('adminToken', data.token);
+                        sessionStorage.setItem('adminUser', JSON.stringify(data.user));
+                        localStorage.setItem('adminToken', data.token);
+                        localStorage.setItem('adminUser', JSON.stringify(data.user));
+                        localStorage.setItem('token', data.token);
+                        localStorage.setItem('user', JSON.stringify(data.user));
+
+                        if (alertBox) {
+                            alertBox.style.display = 'block';
+                            alertBox.style.background = 'rgba(16, 185, 129, 0.2)';
+                            alertBox.style.color = '#10b981';
+                            alertBox.style.border = '1px solid rgba(16, 185, 129, 0.4)';
+                            alertBox.innerHTML = `🟢 <strong>Administrator Verified!</strong> Redirecting to Admin Dashboard...`;
+                        }
+
+                        setTimeout(() => {
+                            window.location.href = 'admin.html';
+                        }, 600);
+                        return;
+                    } else {
+                        if (alertBox) {
+                            alertBox.style.display = 'block';
+                            alertBox.style.background = 'rgba(239, 68, 68, 0.2)';
+                            alertBox.style.color = '#ef4444';
+                            alertBox.style.border = '1px solid rgba(239, 68, 68, 0.4)';
+                            alertBox.innerHTML = `⛔ <strong>Access Denied!</strong> Account exists, but user does not have Administrator privileges.`;
+                        }
+                        return;
+                    }
+                } else if (res.status === 404 || (data && data.error && data.error.includes("USER_NOT_FOUND"))) {
+                    if (alertBox) {
+                        alertBox.style.display = 'block';
+                        alertBox.style.background = 'rgba(245, 158, 11, 0.2)';
+                        alertBox.style.color = '#f59e0b';
+                        alertBox.style.border = '1px solid rgba(245, 158, 11, 0.4)';
+                        alertBox.innerHTML = `⚠️ <strong>Admin ID Not Found!</strong> No administrator exists with ID "${escapeHtml(id)}".`;
+                    }
+                } else if (res.status === 401 || (data && data.error && data.error.includes("INVALID_PASSWORD"))) {
+                    if (alertBox) {
+                        alertBox.style.display = 'block';
+                        alertBox.style.background = 'rgba(239, 68, 68, 0.2)';
+                        alertBox.style.color = '#ef4444';
+                        alertBox.style.border = '1px solid rgba(239, 68, 68, 0.4)';
+                        alertBox.innerHTML = `❌ <strong>Password is incorrect</strong> for administrator account.`;
+                    }
+                } else {
+                    if (alertBox) {
+                        alertBox.style.display = 'block';
+                        alertBox.style.background = 'rgba(239, 68, 68, 0.2)';
+                        alertBox.style.color = '#ef4444';
+                        alertBox.style.border = '1px solid rgba(239, 68, 68, 0.4)';
+                        alertBox.innerHTML = `❌ Authentication failed: ${escapeHtml(data.error || 'Invalid credentials')}`;
+                    }
+                }
+            } catch (err) {
+                if (alertBox) {
+                    alertBox.style.display = 'block';
+                    alertBox.style.background = 'rgba(239, 68, 68, 0.2)';
+                    alertBox.style.color = '#ef4444';
+                    alertBox.style.border = '1px solid rgba(239, 68, 68, 0.4)';
+                    alertBox.innerHTML = `❌ Connection error with backend API at http://localhost:8080`;
+                }
+            }
+        }
+    </script>
+</body>
+</html>

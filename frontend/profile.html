@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Academic Profile - FindMyTribe</title>
-    <link rel="stylesheet" href="styles.css?v=5">
+    <link rel="stylesheet" href="styles.css?v=11">
     <style>
         .profile-header-card {
             padding: 32px;
@@ -112,19 +112,20 @@
                 <img id="profileAvatarImg" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop" class="profile-avatar-large" alt="Profile Avatar">
                 
                 <div style="flex: 1; min-width: 250px;">
-                    <div style="display:flex; align-items:center; gap: 12px; flex-wrap:wrap; margin-bottom: 8px;">
-                        <h1 id="profileHeaderName" style="font-weight: 800; font-size: 2rem;">Student Explorer</h1>
+                    <div style="display:flex; align-items:center; gap: 10px; flex-wrap:wrap; margin-bottom: 8px;">
+                        <h1 id="profileHeaderName" style="font-weight: 800; font-size: 1.8rem;" data-i18n="profile.title">Student Explorer</h1>
                         <span id="profileRoleBadge" class="badge-pill" style="background:rgba(79,70,229,0.2); color:#818cf8; border:1px solid rgba(79,70,229,0.4);">STUDENT</span>
+                        <span id="profileDomainBadge" class="badge-pill" style="background:rgba(16,185,129,0.2); color:#10b981; border:1px solid rgba(16,185,129,0.4);">💻 IT & Software</span>
                         <span id="reputationLevelBadge" class="badge-pill" style="background:rgba(245,158,11,0.2); color:#f59e0b; border:1px solid rgba(245,158,11,0.4);">⭐ Explorer</span>
                     </div>
 
                     <p id="profileHeaderEmail" style="opacity: 0.8; font-size: 0.95rem; margin-bottom: 10px;">email@findmytribe.edu</p>
-                    <p id="profileHeaderBio" style="font-size: 0.95rem; line-height: 1.5; opacity: 0.9; max-width: 600px;">Passionate student developer, learner, and active community contributor!</p>
+                    <p id="profileHeaderBio" style="font-size: 0.95rem; line-height: 1.5; opacity: 0.9; max-width: 600px;" data-i18n="profile.bio_placeholder">Passionate student developer, learner, and active community contributor!</p>
                 </div>
 
                 <div style="display:flex; flex-direction:column; gap: 10px; width: 180px;">
-                    <button class="btn btn-primary" onclick="openCreatePostModal()">➕ Add New Post</button>
-                    <button class="btn btn-outline" onclick="openReputationGuideModal()">ℹ️ Reputation Guide</button>
+                    <button class="btn btn-primary" onclick="openCreatePostModal()" data-i18n="profile.add_post">➕ Add New Post</button>
+                    <button class="btn btn-outline" onclick="openReputationGuideModal()" data-i18n="profile.rep_guide">ℹ️ Reputation Guide</button>
                 </div>
             </div>
 
@@ -166,12 +167,12 @@
                 <!-- Left Column: 24-Hour Daily Status Note Section -->
                 <div class="glass-card" style="flex: 1; min-width: 300px; padding: 28px;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px;">
-                        <h3 style="font-weight:800;">📝 24-Hour Daily Note</h3>
-                        <span class="category-tag" style="background:rgba(239,68,68,0.15); color:#ef4444;">Max 100 Chars</span>
+                        <h3 style="font-weight:800;" data-i18n="profile.daily_note_title">📝 24-Hour Daily Note</h3>
+                        <span class="category-tag" style="background:rgba(239,68,68,0.15); color:#ef4444;" data-i18n="profile.max_chars">Max 100 Chars</span>
                     </div>
 
-                    <p style="font-size:0.85rem; opacity:0.8; margin-bottom: 16px;">
-                        Share your daily focus note, goal, or status. This note strictly resets in 24 hours ($86,400,000\text{ ms}$) and earns +5 reputation points!
+                    <p style="font-size:0.85rem; opacity:0.8; margin-bottom: 16px;" data-i18n="profile.daily_note_desc">
+                        Share your daily focus note, goal, or status. This note strictly resets in 24 hours (86,400,000 ms) and earns +5 reputation points!
                     </p>
 
                     <!-- Active Daily Note Display Box -->
@@ -186,43 +187,47 @@
                     <!-- Add / Update Note Form -->
                     <div class="form-group">
                         <label style="display:flex; justify-content:space-between;">
-                            <span>Write Daily Note</span>
+                            <span data-i18n="profile.write_note">Write Daily Note</span>
                             <span id="dailyNoteCharCount" class="char-counter">0 / 100</span>
                         </label>
                         <textarea id="dailyNoteInput" class="form-control" rows="3" maxlength="100" placeholder="e.g. Studying Spring Boot & MongoDB indexing today! 🚀" oninput="updateDailyNoteCharCount(this.value)"></textarea>
                     </div>
-                    <button class="btn btn-primary" style="width: 100%;" onclick="saveDailyNote()">💾 Update 24h Daily Note</button>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="saveDailyNote()" data-i18n="profile.save_note">💾 Update 24h Daily Note</button>
                 </div>
 
                 <!-- Right Column: Profile Details Form -->
                 <div class="glass-card" style="flex: 1.2; min-width: 320px; padding: 28px;">
-                    <h3 style="font-weight:800; margin-bottom: 18px;">✏️ Edit Personal Academic Details</h3>
+                    <h3 style="font-weight:800; margin-bottom: 18px;" data-i18n="profile.edit_title">✏️ Edit Personal Academic Details</h3>
                     
                     <div class="form-group">
-                        <label data-i18n="profile.name">Username / Display Name</label>
+                        <label data-i18n="profile.name_label">Username / Display Name</label>
                         <input type="text" id="editUsername" class="form-control">
                     </div>
 
                     <div class="form-group">
-                        <label>Avatar Image URL</label>
+                        <label data-i18n="auth.domain">Domain of Study</label>
+                        <select id="editDomainOfStudy" class="form-control">
+                            <option value="IT & Software">💻 IT & Software (BTech CSE, Web Dev, Java, AI)</option>
+                            <option value="Medical & MBBS">🩺 Medical & MBBS (Doctors, BDS, Nursing, Pharmacy)</option>
+                            <option value="Engineering">⚙️ Engineering (Mechanical, Civil, Electrical, Robotics)</option>
+                            <option value="Business & MBA">💼 Business & MBA (Management, Marketing, Growth)</option>
+                            <option value="Finance & CA">📊 Finance & CA (Chartered Accountancy, Taxation, Banking)</option>
+                            <option value="Law & Legal">⚖️ Law & Legal (LLB, LLM, Corporate & Constitutional Law)</option>
+                            <option value="Design & UI/UX">🎨 Design & UI/UX (Product Design, Graphics, 3D Art)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="profile.avatar_url">Avatar Image URL</label>
                         <input type="text" id="editAvatarUrl" class="form-control" placeholder="https://images.unsplash.com/...">
                     </div>
 
                     <div class="form-group">
-                        <label data-i18n="profile.bio">About Me / Academic Bio</label>
-                        <textarea id="editBio" class="form-control" rows="3" placeholder="Tell your tribe about your goals..."></textarea>
+                        <label data-i18n="profile.bio_label">About Me / Academic Bio</label>
+                        <textarea id="editBio" class="form-control" rows="3" data-i18n-placeholder="profile.bio_placeholder" placeholder="Tell your tribe about your goals..."></textarea>
                     </div>
 
-                    <div class="form-group">
-                        <label>Preferred Language</label>
-                        <select id="editLanguage" class="form-control">
-                            <option value="en">English</option>
-                            <option value="hi">हिन्दी</option>
-                            <option value="gu">ગુજરાતી</option>
-                        </select>
-                    </div>
-
-                    <button class="btn btn-primary" style="width: 100%;" onclick="saveProfileChanges()" data-i18n="btn.save">Save Changes</button>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="saveProfileChanges()" data-i18n="profile.save_changes">Save Changes</button>
                 </div>
             </div>
         </div>
@@ -232,7 +237,7 @@
     <div id="reputationGuideModal" class="modal-overlay">
         <div class="modal-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 16px;">
-                <h3 style="font-weight: 800;">⭐ How to Improve Reputation Points</h3>
+                <h3 style="font-weight: 800;" data-i18n="profile.rep_guide">⭐ How to Improve Reputation Points</h3>
                 <button onclick="closeReputationGuideModal()" style="background:none; border:none; color:white; font-size:1.4rem; cursor:pointer;">✕</button>
             </div>
             
@@ -243,7 +248,7 @@
             <div style="display:flex; flex-direction:column; gap: 14px; margin-bottom: 24px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.04); padding:12px 16px; border-radius:12px;">
                     <div>
-                        <strong>👥 Join a Study Tribe</strong>
+                        <strong data-i18n="home.stat_tribes">👥 Join a Study Tribe</strong>
                         <p style="font-size:0.78rem; opacity:0.7;">Join specialized academic departments</p>
                     </div>
                     <span style="font-weight:800; color:#10b981;">+10 Pts</span>
@@ -251,7 +256,7 @@
 
                 <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.04); padding:12px 16px; border-radius:12px;">
                     <div>
-                        <strong>💬 Create Discussion Posts</strong>
+                        <strong data-i18n="home.stat_posts">💬 Create Discussion Posts</strong>
                         <p style="font-size:0.78rem; opacity:0.7;">Post questions or answers in tribe feeds</p>
                     </div>
                     <span style="font-weight:800; color:#10b981;">+15 Pts</span>
@@ -259,7 +264,7 @@
 
                 <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.04); padding:12px 16px; border-radius:12px;">
                     <div>
-                        <strong>⏱️ Log 1 Study Hour</strong>
+                        <strong data-i18n="home.stat_hours">⏱️ Log 1 Study Hour</strong>
                         <p style="font-size:0.78rem; opacity:0.7;">Track focus time in Study Hub</p>
                     </div>
                     <span style="font-weight:800; color:#10b981;">+25 Pts</span>
@@ -275,48 +280,51 @@
 
                 <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.04); padding:12px 16px; border-radius:12px;">
                     <div>
-                        <strong>📝 Keep an Active 24h Daily Note</strong>
+                        <strong data-i18n="profile.daily_note_title">📝 Keep an Active 24h Daily Note</strong>
                         <p style="font-size:0.78rem; opacity:0.7;">Post status note (<=100 chars)</p>
                     </div>
                     <span style="font-weight:800; color:#10b981;">+5 Pts</span>
                 </div>
             </div>
 
-            <button class="btn btn-primary" style="width: 100%;" onclick="closeReputationGuideModal()">Got It!</button>
+            <button class="btn btn-primary" style="width: 100%;" onclick="closeReputationGuideModal()" data-i18n="btn.close">Got It!</button>
         </div>
     </div>
 
-    <!-- Create Post Modal -->
+    <!-- Create Post Modal (With Direct File Uploads) -->
     <div id="createPostModal" class="modal-overlay">
         <div class="modal-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 16px;">
-                <h3 style="font-weight: 800;">✍️ Add New Post to Community</h3>
+                <h3 style="font-weight: 800;" data-i18n="profile.add_post">✍️ Add New Post to Community</h3>
                 <button onclick="closeCreatePostModal()" style="background:none; border:none; color:white; font-size:1.4rem; cursor:pointer;">✕</button>
             </div>
 
             <div class="form-group">
-                <label>Select Target Tribe / Community</label>
+                <label data-i18n="discover.title">Select Target Tribe / Community</label>
                 <select id="postTargetTribeSelect" class="form-control">
                     <option value="Java Developers">Java Developers</option>
-                    <option value="BTech CSE">BTech CSE</option>
-                    <option value="Doctors (MBBS)">Doctors (MBBS)</option>
-                    <option value="Data Science & AI">Data Science & AI</option>
+                    <option value="BTech CSE & IT">BTech CSE & IT</option>
+                    <option value="Python & AI Enthusiasts">Python & AI Enthusiasts</option>
+                    <option value="Doctors & MBBS Scholars">Doctors & MBBS Scholars</option>
+                    <option value="Chartered Accountants (CA)">Chartered Accountants (CA)</option>
+                    <option value="Lawyers & Legal Studies (LLB/LLM)">Lawyers & Legal Studies (LLB/LLM)</option>
+                    <option value="UI/UX & Product Design">UI/UX & Product Design</option>
                 </select>
             </div>
 
             <div class="form-group">
-                <label>Post Message Content</label>
-                <textarea id="postContentInput" class="form-control" rows="3" placeholder="Share study notes, ask a question, or post a resource link..."></textarea>
+                <label data-i18n="home.stat_posts">Post Message Content</label>
+                <textarea id="postContentInput" class="form-control" rows="3" placeholder="Share study notes, ask a question, or post thoughts..."></textarea>
             </div>
 
             <div class="form-group">
-                <label>Image URL (Optional)</label>
-                <input type="text" id="postImageUrlInput" class="form-control" placeholder="https://images.unsplash.com/photo...">
+                <label>Attach Image File from Device (Optional)</label>
+                <input type="file" id="modalPostImageFileInput" class="form-control" accept="image/*" onchange="handleModalImageFile(this)">
             </div>
 
             <div class="form-group">
-                <label>Video URL (Optional)</label>
-                <input type="text" id="postVideoUrlInput" class="form-control" placeholder="https://www.w3schools.com/html/mov_bbb.mp4">
+                <label>Attach Video File from Device (Optional)</label>
+                <input type="file" id="modalPostVideoFileInput" class="form-control" accept="video/*" onchange="handleModalVideoFile(this)">
             </div>
 
             <div class="form-group" style="display:flex; align-items:center; gap: 10px;">
@@ -324,15 +332,32 @@
                 <label for="postIsPinnedCheckbox" style="margin:0; cursor:pointer;">📌 Pin this message to Community & Front Page Feed (+20 Rep Pts)</label>
             </div>
 
-            <button class="btn btn-primary" style="width: 100%;" onclick="submitNewPostFromModal()">🚀 Publish Post</button>
+            <button class="btn btn-primary" style="width: 100%;" onclick="submitNewPostFromModal()">🚀 Publish Post to MongoDB</button>
         </div>
     </div>
 
-    <script src="i18n.js?v=5"></script>
-    <script src="app.js?v=5"></script>
+    <script src="i18n.js?v=11"></script>
+    <script src="app.js?v=11"></script>
     <script>
+        function populateProfileTribeSelect() {
+            const select = document.getElementById('postTargetTribeSelect');
+            if (!select || typeof ALL_DEPARTMENTS === 'undefined') return;
+            const currentVal = select.value;
+            select.innerHTML = ALL_DEPARTMENTS.map(d => {
+                const trName = typeof translateDepartmentName === 'function' ? translateDepartmentName(d.name) : d.name;
+                return `<option value="${escapeHtml(d.name)}">${escapeHtml(trName)}</option>`;
+            }).join('');
+            if (currentVal) select.value = currentVal;
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             loadUserProfileData();
+            populateProfileTribeSelect();
+        });
+
+        window.addEventListener('languageChanged', () => {
+            loadUserProfileData();
+            populateProfileTribeSelect();
         });
     </script>
 </body>

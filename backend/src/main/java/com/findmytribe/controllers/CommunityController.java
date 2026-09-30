@@ -44,7 +44,6 @@ public class CommunityController {
         return u;
     }
 
-
     @GetMapping
     public ResponseEntity<List<Community>> getAllCommunities() {
         return ResponseEntity.ok(communityRepository.findAll());
@@ -146,8 +145,22 @@ public class CommunityController {
 
     // Community Messages & Pinning Endpoints
     @GetMapping("/messages/{communityName}")
-    public ResponseEntity<List<Message>> getCommunityMessages(@PathVariable String communityName) {
-        List<Message> messages = messageRepository.findByCommunityNameOrderByTimestampDesc(communityName);
+    public ResponseEntity<List<Message>> getCommunityMessages(
+            @PathVariable String communityName,
+            @RequestParam(required = false) String subPart) {
+        List<Message> messages;
+        if (subPart != null && !subPart.trim().isEmpty() && !subPart.equalsIgnoreCase("all")) {
+            messages = messageRepository.findByCommunityNameAndSubPartOrderByTimestampDesc(communityName, subPart.trim());
+            if (messages == null || messages.isEmpty()) {
+                // Fallback to in-memory check to handle slight case differences or nulls
+                List<Message> all = messageRepository.findByCommunityNameOrderByTimestampDesc(communityName);
+                messages = all.stream()
+                        .filter(m -> m.getSubPart() != null && m.getSubPart().equalsIgnoreCase(subPart.trim()))
+                        .collect(java.util.stream.Collectors.toList());
+            }
+        } else {
+            messages = messageRepository.findByCommunityNameOrderByTimestampDesc(communityName);
+        }
         return ResponseEntity.ok(messages);
     }
 
@@ -180,7 +193,7 @@ public class CommunityController {
     public ResponseEntity<?> togglePinMessage(@PathVariable String messageId, @RequestParam String userId) {
         Optional<Message> optMsg = messageRepository.findById(messageId);
         if (!optMsg.isPresent()) {
-            return ResponseEntity.notFound().build();
+            return ResponseEntity.status(404).body(Map.of("error", "Message not found"));
         }
 
         Message msg = optMsg.get();
@@ -207,13 +220,29 @@ public class CommunityController {
 
     // Front Page Live Feed Algorithm Endpoint
     @PostMapping("/live-feed")
-    public ResponseEntity<List<Message>> getJoinedTribesLiveFeed(@RequestBody Map<String, Object> payload) {
-        List<String> joinedCommunities = (List<String>) payload.get("joinedCommunities");
+    public ResponseEntity<List<Message>> getJoinedTribesLiveFeed(@RequestBody(required = false) Map<String, Object> payload) {
+        List<String> joinedCommunities = null;
+        if (payload != null && payload.containsKey("joinedCommunities")) {
+            joinedCommunities = (List<String>) payload.get("joinedCommunities");
+        }
+        
         List<Message> allMessages = messageRepository.findAll();
+
+        if (allMessages.isEmpty()) {
+            // Seed initial welcome message for live feed
+            Message welcomeMsg = new Message();
+            welcomeMsg.setSender("Sneha (Lead Mentor)");
+            welcomeMsg.setCommunityName("Java Developers");
+            welcomeMsg.setMessage("Welcome to FindMyTribe! Join communities, watch in-app video lectures, read Wikipedia summaries, and ask the Gemini AI Tutor.");
+            welcomeMsg.setPinned(true);
+            welcomeMsg.setPinnedBy("admin");
+            welcomeMsg.setTimestamp(System.currentTimeMillis());
+            messageRepository.save(welcomeMsg);
+            allMessages = messageRepository.findAll();
+        }
 
         // Apply CommunityLiveFeedSortingAlgorithm
         List<Message> sortedFeed = CommunityLiveFeedSortingAlgorithm.filterAndSortLiveFeed(allMessages, joinedCommunities);
         return ResponseEntity.ok(sortedFeed);
     }
 }
-

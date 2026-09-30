@@ -65,7 +65,7 @@ public class AdminController {
     public ResponseEntity<?> toggleUserRole(@PathVariable String id, @RequestBody Map<String, String> payload) {
         String newRole = payload.get("role");
         if (newRole == null || (!newRole.equals("ADMIN") && !newRole.equals("USER"))) {
-            return ResponseEntity.badRequest().body("Role must be ADMIN or USER");
+            return ResponseEntity.badRequest().body(Map.of("error", "Role must be ADMIN or USER"));
         }
 
         Optional<User> optUser = findUserByIdOrUsername(id);
@@ -77,7 +77,7 @@ public class AdminController {
             saved.setPassword("[PROTECTED]");
             return ResponseEntity.ok(saved);
         }
-        return ResponseEntity.notFound().build();
+        return ResponseEntity.status(404).body(Map.of("error", "User not found"));
     }
 
     @DeleteMapping("/users/{id}")
@@ -86,9 +86,8 @@ public class AdminController {
 
         if (optUser.isPresent()) {
             userRepository.delete(optUser.get());
-            return ResponseEntity.ok("User deleted successfully");
+            return ResponseEntity.ok(Map.of("message", "User deleted successfully from MongoDB database"));
         }
-        return ResponseEntity.notFound().build();
+        return ResponseEntity.status(404).body(Map.of("error", "User not found"));
     }
 }
-

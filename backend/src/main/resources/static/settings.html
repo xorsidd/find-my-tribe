@@ -4,17 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Settings - FindMyTribe</title>
-    <link rel="stylesheet" href="styles.css?v=4">
+    <link rel="stylesheet" href="styles.css?v=25">
 </head>
 <body>
     <div class="app-container">
-        <!-- Sidebar -->
+        <!-- Sidebar Navigation -->
         <div class="sidebar">
             <a href="home.html" class="brand-logo">
                 <div class="brand-logo-icon">T</div>
                 <span class="brand-logo-text" data-i18n="app.name">FindMyTribe</span>
             </a>
-            <a href="home.html" class="nav-item">🏠 <span data-i18n="nav.home">Home</span></a>
+            <a href="home.html" class="nav-item">🏠 <span data-i18n="nav.home">Dashboard</span></a>
             <a href="mytribes.html" class="nav-item">👥 <span data-i18n="nav.mytribes">My Tribes</span></a>
             <a href="discover.html" class="nav-item">🔍 <span data-i18n="nav.discover">Discover</span></a>
             <a href="study.html" class="nav-item">📚 <span data-i18n="nav.study">Study Resources</span></a>
@@ -34,7 +34,6 @@
                 </div>
 
                 <div class="top-nav-controls">
-                    <!-- Language Selector Badge -->
                     <div class="lang-switcher-wrapper">
                         <span class="lang-icon">🌐</span>
                         <select class="lang-select-dropdown" onchange="setLanguage(this.value)">
@@ -53,6 +52,7 @@
             </div>
 
             <div class="glass-card" style="padding: 30px; max-width: 680px; margin-top: 10px;">
+                <!-- Dark Mode Toggle -->
                 <div class="form-group" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-light); padding-bottom: 20px;">
                     <label style="margin:0; font-size: 1.05rem; font-weight:700;" data-i18n="settings.darkmode">Dark Visual Mode</label>
                     <label class="switch">
@@ -61,6 +61,7 @@
                     </label>
                 </div>
 
+                <!-- Interface Language -->
                 <div class="form-group" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-light); padding: 20px 0;">
                     <label style="margin:0; font-size: 1.05rem; font-weight:700;" data-i18n="settings.language">App Interface Language</label>
                     <select class="form-control lang-select-dropdown" style="width: auto; font-weight:700;" onchange="setLanguage(this.value)">
@@ -70,38 +71,88 @@
                     </select>
                 </div>
 
+                <!-- Change Password -->
                 <div class="form-group" style="padding: 20px 0; border-bottom: 1px solid var(--border-light);">
                     <label style="font-size: 1.05rem; font-weight:700;" data-i18n="settings.password_title">Change Password</label>
                     <div style="display:flex; gap:12px; margin-top:14px; flex-wrap: wrap;">
-                        <input type="password" data-i18n-placeholder="settings.old_pass" placeholder="Current Password" class="form-control" style="flex:1;">
-                        <input type="password" data-i18n-placeholder="settings.new_pass" placeholder="New Password" class="form-control" style="flex:1;">
-                        <button class="btn btn-primary" onclick="alert('Password updated successfully!')" data-i18n="btn.update">Update</button>
+                        <input type="password" id="oldPasswordInput" data-i18n-placeholder="settings.old_pass" placeholder="Current Password" class="form-control" style="flex:1;">
+                        <input type="password" id="newPasswordInput" data-i18n-placeholder="settings.new_pass" placeholder="New Password" class="form-control" style="flex:1;">
+                        <button class="btn btn-primary" onclick="changePassword()" data-i18n="btn.update">Update</button>
                     </div>
                 </div>
 
+                <!-- Gemini AI REST API Key Configuration -->
                 <div class="form-group" style="padding-top: 20px;">
-                    <label style="font-size: 1.05rem; font-weight:700;" data-i18n="settings.apikey_title">Custom Gemini AI Key (Optional)</label>
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                        <label style="font-size: 1.05rem; font-weight:700; margin:0;" data-i18n="settings.apikey_title">Custom Gemini AI Key (Optional)</label>
+                        <a href="https://aistudio.google.com/app/apikey" target="_blank" class="btn btn-outline" style="font-size:0.8rem; padding: 4px 10px; text-decoration:none;" data-i18n="settings.get_key_link">
+                            🔑 Get Free Key ↗
+                        </a>
+                    </div>
+
                     <div style="display:flex; gap:12px; margin-top:14px; flex-wrap: wrap;">
                         <input type="password" id="geminiApiKeyInput" class="form-control" data-i18n-placeholder="settings.apikey_placeholder" placeholder="Paste your Gemini API key..." style="flex:1;">
                         <button class="btn btn-primary" onclick="saveApiKey()" data-i18n="btn.save">Save Changes</button>
+                        <button class="btn btn-outline" onclick="testApiKeyFromSettings()" data-i18n="settings.test_key_btn">🧪 Test Key</button>
                     </div>
+
+                    <div id="settingsKeyTestResult" style="margin-top: 10px; font-size: 0.88rem; display:none;"></div>
                 </div>
             </div>
         </div>
     </div>
-    <script src="i18n.js?v=4"></script>
-    <script src="app.js?v=4"></script>
+
+    <script src="i18n.js?v=25"></script>
+    <script src="app.js?v=25"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            if (typeof translatePage === 'function') {
+                translatePage();
+            }
             const savedKey = localStorage.getItem('geminiApiKey');
-            if (savedKey) {
+            if (savedKey && document.getElementById('geminiApiKeyInput')) {
                 document.getElementById('geminiApiKeyInput').value = savedKey;
             }
         });
+
         function saveApiKey() {
-            const key = document.getElementById('geminiApiKeyInput').value;
+            const key = document.getElementById('geminiApiKeyInput').value.trim();
+            if (!key) {
+                localStorage.removeItem('geminiApiKey');
+                alert(t('settings.key_removed', 'Gemini API Key removed. Spring Boot backend will use server/mock key.'));
+                return;
+            }
             localStorage.setItem('geminiApiKey', key);
-            alert('API Key saved successfully!');
+            alert(t('settings.key_saved', '🟢 Gemini REST API Key saved successfully! Testing connection now...'));
+            testApiKeyFromSettings();
+        }
+
+        async function testApiKeyFromSettings() {
+            const key = document.getElementById('geminiApiKeyInput').value.trim() || localStorage.getItem('geminiApiKey') || '';
+            const resDiv = document.getElementById('settingsKeyTestResult');
+            resDiv.style.display = 'block';
+            resDiv.innerHTML = '<i>⏳ Testing Gemini REST API key connection...</i>';
+            resDiv.style.color = 'var(--primary)';
+
+            try {
+                const res = await fetch(`${API_BASE}/integrations/ai-key/test`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ apiKey: key })
+                });
+
+                const data = await res.json();
+                if (data.valid) {
+                    resDiv.innerHTML = '✅ <strong>Success:</strong> ' + data.message;
+                    resDiv.style.color = '#10b981';
+                } else {
+                    resDiv.innerHTML = '❌ <strong>Validation Error:</strong> ' + (data.error || 'Invalid API key');
+                    resDiv.style.color = '#ef4444';
+                }
+            } catch (e) {
+                resDiv.innerHTML = '⚠️ <strong>Note:</strong> Could not connect to Spring Boot backend test endpoint. Ensure backend is running at http://localhost:8080';
+                resDiv.style.color = '#f59e0b';
+            }
         }
     </script>
 </body>

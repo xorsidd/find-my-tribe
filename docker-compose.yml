@@ -1,9 +1,18 @@
-version: '3.8'
-
 services:
+  mongodb:
+    image: mongo:latest
+    container_name: findmytribe_mongodb
+    restart: always
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongodb_data:/data/db
+
   backend:
     build:
       context: ./backend
+    container_name: findmytribe_backend
+    restart: always
     ports:
       - "8080:8080"
     environment:
@@ -11,13 +20,19 @@ services:
       - GEMINI_API_KEY=${GEMINI_API_KEY:-YOUR_MOCK_KEY}
     extra_hosts:
       - "host.docker.internal:host-gateway"
+    depends_on:
+      - mongodb
 
   frontend:
     image: python:3.10-alpine
+    container_name: findmytribe_frontend
+    restart: always
     working_dir: /app
     volumes:
       - ./frontend:/app
-    command: python -m http.server 3000
+    command: python -u server.py
     ports:
       - "3000:3000"
 
+volumes:
+  mongodb_data:

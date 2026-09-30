@@ -4,14 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - FindMyTribe</title>
-    <link rel="stylesheet" href="styles.css?v=5">
+    <link rel="stylesheet" href="styles.css?v=25">
 </head>
 <body>
+    <!-- Ambient Floating Glow Background Elements -->
+    <div class="auth-glow-orb auth-glow-orb-1"></div>
+    <div class="auth-glow-orb auth-glow-orb-2"></div>
+
     <div class="auth-split-container">
-        <!-- Left Hero Panel -->
+        <!-- Left Showcase / Hero Panel -->
         <div class="auth-hero-panel">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-                <a href="index.html" class="brand-logo" style="padding:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+                <a href="index.html" class="brand-logo" style="padding:0; text-decoration:none;">
                     <div class="brand-logo-icon">T</div>
                     <span class="brand-logo-text" data-i18n="app.name">FindMyTribe</span>
                 </a>
@@ -27,39 +31,68 @@
                 </div>
             </div>
 
-            <div style="margin: 40px 0;">
-                <h1 style="font-size: 2.5rem; font-weight: 800; line-height: 1.2; margin-bottom: 20px;" data-i18n="auth.hero_title">
+            <!-- Central Hero Section -->
+            <div style="margin: 36px 0;">
+                <div style="display:inline-flex; align-items:center; gap:8px; padding: 6px 14px; border-radius: 30px; background: rgba(79, 70, 229, 0.15); border: 1px solid rgba(79, 70, 229, 0.3); font-size: 0.82rem; font-weight: 700; color: var(--primary); margin-bottom: 18px;">
+                    <span>🎓</span> <span>AI-Powered Academic Network</span>
+                </div>
+                
+                <h1 style="font-size: 2.5rem; font-weight: 800; line-height: 1.22; margin-bottom: 16px; letter-spacing: -0.5px;" data-i18n="auth.hero_title">
                     Your Academic Tribe Awaits 👋
                 </h1>
-                <p style="font-size: 1.1rem; opacity: 0.9; margin-bottom: 30px; line-height: 1.6;" data-i18n="auth.hero_desc">
-                    Join 50+ specialized communities, collaborate on projects, get instant AI study help, and master your career goals.
+                
+                <p style="font-size: 1.05rem; opacity: 0.88; margin-bottom: 28px; line-height: 1.6; max-width: 520px;" data-i18n="auth.hero_desc">
+                    Connect with peers across 50+ academic fields, collaborate on real projects, access 24/7 AI tutoring, and master your career goals.
                 </p>
 
-                <div style="display:flex; flex-direction:column; gap: 16px;">
-                    <div style="display:flex; align-items:center; gap: 12px;">
-                        <span style="width:28px; height:28px; border-radius:50%; background:rgba(79,70,229,0.2); display:flex; align-items:center; justify-content:center; color:var(--primary); font-weight:700;">✓</span>
-                        <span style="font-weight:600;" data-i18n="auth.hero_feat1">Connect with top peers in BTech, MBBS, CA, Law & Design</span>
+                <!-- Value Proposition Feature Cards -->
+                <div style="display:flex; flex-direction:column; gap: 14px; max-width: 520px;">
+                    <div class="auth-hero-feat-card">
+                        <div class="auth-feat-icon-badge" style="background: rgba(79,70,229,0.15); color: #4f46e5;">
+                            👥
+                        </div>
+                        <div>
+                            <h4 style="font-weight: 700; font-size: 0.95rem; margin-bottom: 2px;" data-i18n="auth.hero_feat1">50+ Specialized Academic Tribes</h4>
+                            <p style="font-size: 0.82rem; opacity: 0.78; margin: 0;">Connect with peers in BTech CSE, MBBS Doctors, CA, Law & Design.</p>
+                        </div>
                     </div>
-                    <div style="display:flex; align-items:center; gap: 12px;">
-                        <span style="width:28px; height:28px; border-radius:50%; background:rgba(79,70,229,0.2); display:flex; align-items:center; justify-content:center; color:var(--primary); font-weight:700;">✓</span>
-                        <span style="font-weight:600;" data-i18n="auth.hero_feat2">Instant 24/7 AI Tutor powered by Google Gemini</span>
+
+                    <div class="auth-hero-feat-card">
+                        <div class="auth-feat-icon-badge" style="background: rgba(14,165,233,0.15); color: #0284c7;">
+                            🤖
+                        </div>
+                        <div>
+                            <h4 style="font-weight: 700; font-size: 0.95rem; margin-bottom: 2px;" data-i18n="auth.hero_feat2">24/7 Gemini AI Academic Assistant</h4>
+                            <p style="font-size: 0.82rem; opacity: 0.78; margin: 0;">Get instant code debugging, exam answers & viva explanations.</p>
+                        </div>
                     </div>
-                    <div style="display:flex; align-items:center; gap: 12px;">
-                        <span style="width:28px; height:28px; border-radius:50%; background:rgba(79,70,229,0.2); display:flex; align-items:center; justify-content:center; color:var(--primary); font-weight:700;">✓</span>
-                        <span style="font-weight:600;" data-i18n="auth.hero_feat3">Free revision notes, video lectures, and practice quizzes</span>
+
+                    <div class="auth-hero-feat-card">
+                        <div class="auth-feat-icon-badge" style="background: rgba(16,185,129,0.15); color: #059669;">
+                            📚
+                        </div>
+                        <div>
+                            <h4 style="font-weight: 700; font-size: 0.95rem; margin-bottom: 2px;" data-i18n="auth.hero_feat3">In-App Study Hub & Lecture Player</h4>
+                            <p style="font-size: 0.82rem; opacity: 0.78; margin: 0;">Watch curated video lectures, revision cheatsheets, and summaries.</p>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Testimonial Quote Badge -->
-            <div class="glass-card" style="padding: 20px;">
-                <p style="font-style: italic; font-size: 0.95rem; opacity: 0.9;">"FindMyTribe helped me connect with Java developers across India. The study resources and AI tutor saved me during final exams!"</p>
-                <div style="display:flex; align-items:center; gap: 12px; margin-top: 12px;">
-                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop" style="width:36px; height:36px; border-radius:50%; object-fit:cover;">
-                    <div>
-                        <strong style="font-size:0.9rem;">Sneha Sharma</strong>
-                        <p style="font-size:0.78rem; opacity:0.7;">BTech Computer Science Student</p>
+            <!-- Social Proof & Live Student Rating -->
+            <div class="auth-social-proof">
+                <div class="avatar-stack">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop" alt="Student">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop" alt="Student">
+                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&auto=format&fit=crop" alt="Student">
+                    <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100&auto=format&fit=crop" alt="Student">
+                    <div class="avatar-stack-count">+15k</div>
+                </div>
+                <div>
+                    <div style="display:flex; align-items:center; gap: 4px; color: #f59e0b; font-size: 0.9rem;">
+                        ★★★★★ <strong style="color:var(--text-light); margin-left: 4px; font-size: 0.85rem;">4.9 / 5.0</strong>
                     </div>
+                    <p style="font-size: 0.8rem; opacity: 0.75; margin: 0;">Loved by 15,000+ students & scholars across India</p>
                 </div>
             </div>
         </div>
@@ -67,34 +100,146 @@
         <!-- Right Form Panel -->
         <div class="auth-form-panel">
             <div class="glass-card auth-card">
-                <h2 class="text-center mb-2" style="font-weight: 800;" data-i18n="auth.login_title">Welcome Back 👋</h2>
-                <p class="text-center mb-4" style="opacity: 0.8; font-size: 0.92rem;" data-i18n="auth.login_sub">Sign in to access your tribes, study notes, and AI assistant.</p>
+                <!-- Nav Switcher Tabs (Login vs Sign Up) -->
+                <div class="auth-tab-switcher">
+                    <a href="login.html" class="auth-tab-btn active">
+                        <span>🔑</span> <span data-i18n="nav.login">Login</span>
+                    </a>
+                    <a href="signup.html" class="auth-tab-btn">
+                        <span>🚀</span> <span data-i18n="nav.signup">Sign Up</span>
+                    </a>
+                </div>
+
+                <div style="margin-bottom: 22px;">
+                    <h2 style="font-weight: 800; font-size: 1.7rem; margin-bottom: 6px; letter-spacing: -0.3px;" data-i18n="auth.login_title">
+                        Welcome Back 👋
+                    </h2>
+                    <p style="opacity: 0.8; font-size: 0.92rem; margin: 0;" data-i18n="auth.login_sub">
+                        Sign in to access your tribes, study notes, and AI assistant.
+                    </p>
+                </div>
                 
+                <!-- Dynamic Alert Banner for Status & Redirection -->
+                <div id="loginAlertBox" style="display:none; padding:12px 16px; border-radius:14px; margin-bottom:20px; font-size:0.88rem; font-weight:600; line-height:1.5;"></div>
+
                 <form onsubmit="login(event)">
+                    <!-- Username Input with Left Icon -->
                     <div class="form-group">
-                        <label data-i18n="auth.username">Username</label>
-                        <input type="text" id="username" class="form-control" placeholder="Enter your registered username" required>
+                        <label for="username" style="display:flex; justify-content:space-between; align-items:center;" data-i18n="auth.username">
+                            Username or Student ID
+                        </label>
+                        <div class="input-icon-group">
+                            <span class="input-icon-left">👤</span>
+                            <input 
+                                type="text" 
+                                id="username" 
+                                class="form-control input-with-icon" 
+                                placeholder="Enter your registered username" 
+                                required 
+                                autocomplete="username"
+                            >
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label data-i18n="auth.password">Password</label>
-                        <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+
+                    <!-- Password Input with Left Icon & Eye Toggle Button -->
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label for="password" style="display:flex; justify-content:space-between; align-items:center;">
+                            <span data-i18n="auth.password">Password</span>
+                        </label>
+                        <div class="input-icon-group">
+                            <span class="input-icon-left">🔒</span>
+                            <input 
+                                type="password" 
+                                id="password" 
+                                class="form-control input-with-icon" 
+                                placeholder="••••••••" 
+                                required 
+                                autocomplete="current-password"
+                            >
+                            <button 
+                                type="button" 
+                                class="password-toggle-btn" 
+                                onclick="togglePasswordVisibility('password', this)" 
+                                title="Show / Hide Password"
+                            >
+                                👁️
+                            </button>
+                        </div>
                     </div>
-                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px;" data-i18n="nav.login">Login to Account</button>
+
+                    <!-- Options Row -->
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px; font-size: 0.85rem;">
+                        <label style="display:flex; align-items:center; gap: 6px; cursor:pointer; margin:0; opacity:0.85;">
+                            <input type="checkbox" id="rememberMe" style="width:16px; height:16px; accent-color: var(--primary);">
+                            <span>Remember me</span>
+                        </label>
+                        <span style="color:var(--primary); opacity:0.85; font-size:0.82rem;">MongoDB Protected</span>
+                    </div>
+
+                    <!-- Gradient Submit Button -->
+                    <button type="submit" class="auth-submit-btn" data-i18n="nav.login">
+                        <span>Login to Account</span>
+                        <span style="font-size: 1.2rem;">→</span>
+                    </button>
                 </form>
 
-                <p class="text-center mt-4" style="font-size: 0.9em;">
+                <p class="text-center mt-4" style="font-size: 0.92rem; margin-top: 22px; margin-bottom: 10px;">
                     <span data-i18n="auth.no_account">Don't have an account?</span> 
-                    <a href="signup.html" style="color: var(--primary); font-weight:700;" data-i18n="nav.signup">Sign up</a>
+                    <a href="signup.html" style="color: var(--primary); font-weight:700; text-decoration:none; margin-left: 4px;" data-i18n="nav.signup">Sign up free</a>
                 </p>
 
                 <!-- Exclusive Admin Portal Access Link -->
-                <div style="text-align: center; margin-top: 20px; border-top: 1px solid var(--border-light); padding-top: 16px;">
-                    <button type="button" class="btn btn-outline" style="border-color: #818cf8; color: #818cf8; width: 100%;" onclick="openAdminLoginPrompt()">🛠️ Admin Control Portal</button>
+                <div style="text-align: center; margin-top: 20px; border-top: 1px solid var(--border-light); padding-top: 18px; display:flex; flex-direction:column; gap:10px;">
+                    <a href="admin-login.html" class="btn btn-outline" style="border-color: rgba(99,102,241,0.3); width: 100%; border-radius: 12px; font-size: 0.88rem; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                        🛡️ Administrator Login Portal →
+                    </a>
+                    <a href="home.html" style="font-size: 0.82rem; opacity: 0.7; text-decoration:none; color: var(--text-light);" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'">
+                        ← Return to Main Dashboard
+                    </a>
                 </div>
             </div>
         </div>
     </div>
-    <script src="i18n.js?v=5"></script>
-    <script src="app.js?v=5"></script>
+
+    <script src="i18n.js?v=25"></script>
+    <script src="app.js?v=25"></script>
+    <script>
+        function togglePasswordVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.textContent = '🙈';
+                btn.title = 'Hide Password';
+            } else {
+                input.type = 'password';
+                btn.textContent = '👁️';
+                btn.title = 'Show Password';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const alertBox = document.getElementById('loginAlertBox');
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+
+            const registered = urlParams.get('registered');
+            const userParam = urlParams.get('username');
+
+            if (userParam && usernameInput) {
+                usernameInput.value = userParam;
+                if (passwordInput) passwordInput.focus();
+            }
+
+            if (registered === 'true' && alertBox) {
+                alertBox.style.display = 'block';
+                alertBox.style.background = 'rgba(16, 185, 129, 0.15)';
+                alertBox.style.color = '#10b981';
+                alertBox.style.border = '1px solid rgba(16, 185, 129, 0.4)';
+                alertBox.innerHTML = `🟢 <strong>Account created in MongoDB!</strong> Welcome, ${escapeHtml(userParam || 'Scholar')}! Please enter your password to log in.`;
+            }
+        });
+    </script>
 </body>
 </html>

@@ -64,6 +64,7 @@ public class UserController {
             if (updatedUser.getBio() != null) user.setBio(updatedUser.getBio());
             if (updatedUser.getProfilePicture() != null) user.setProfilePicture(updatedUser.getProfilePicture());
             if (updatedUser.getLanguage() != null) user.setLanguage(updatedUser.getLanguage());
+            if (updatedUser.getDomainOfStudy() != null) user.setDomainOfStudy(updatedUser.getDomainOfStudy());
             if (updatedUser.getSettings() != null) user.setSettings(updatedUser.getSettings());
             
             user.setReputationPoints(ReputationPointCalculationAlgorithm.calculateReputationPoints(user));
@@ -78,7 +79,7 @@ public class UserController {
 
         // Enforce strict 100-character limit requirement
         if (note.length() > 100) {
-            return ResponseEntity.badRequest().body("Daily note must not exceed 100 characters");
+            return ResponseEntity.badRequest().body(Map.of("error", "Daily note must not exceed 100 characters"));
         }
 
         final String finalNote = note.trim();
@@ -99,7 +100,7 @@ public class UserController {
     public ResponseEntity<?> addStudyHours(@PathVariable String id, @RequestBody Map<String, Double> payload) {
         Double addedHours = payload.get("hours");
         if (addedHours == null || addedHours <= 0) {
-            return ResponseEntity.badRequest().body("Invalid study hours");
+            return ResponseEntity.badRequest().body(Map.of("error", "Invalid study hours"));
         }
 
         return findUserByIdOrUsername(id).map(user -> {
@@ -140,18 +141,16 @@ public class UserController {
         String newPassword = passwords.get("newPassword");
 
         if (oldPassword == null || newPassword == null || newPassword.trim().isEmpty()) {
-            return ResponseEntity.badRequest().body("Old password and new password are required");
+            return ResponseEntity.badRequest().body(Map.of("error", "Old password and new password are required"));
         }
 
         return findUserByIdOrUsername(id).map(user -> {
             if (passwordEncoder.matches(oldPassword, user.getPassword())) {
                 user.setPassword(passwordEncoder.encode(newPassword.trim()));
                 userRepository.save(user);
-                return ResponseEntity.ok("Password updated successfully in MongoDB database!");
+                return ResponseEntity.ok(Map.of("message", "Password updated successfully in MongoDB database!"));
             }
-            return ResponseEntity.badRequest().body("Incorrect old password");
-        }).orElse(ResponseEntity.status(404).body("User not found"));
+            return ResponseEntity.badRequest().body(Map.of("error", "Incorrect old password"));
+        }).orElse(ResponseEntity.status(404).body(Map.of("error", "User not found")));
     }
 }
-
-
