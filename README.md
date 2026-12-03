@@ -35,7 +35,7 @@
 | **Frontend** | HTML5, CSS3 (Glassmorphism Light & Dark Themes), JavaScript (ES6) |
 | **Backend** | Java 17 / 21, Spring Boot 3.2.3 REST API |
 | **Security** | Spring Security 6, JJWT (JSON Web Token), BCrypt Password Encoder |
-| **Database** | MongoDB (localhost:27017/findmytribe) |
+| **Database** | MySql (localhost:27017/findmytribe) |
 | **AI Integration** | Google Gemini REST API (`gemini-3.8-flash`) |
 | **Build Tool** | Apache Maven 3.9+ |
 
